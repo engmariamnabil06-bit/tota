@@ -1,7 +1,6 @@
 
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { projects, type PortfolioProject } from "@/data/projects";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { useState } from "react";
 
 const visuals = {
   space: {
@@ -49,7 +49,6 @@ function ProjectVisual({
   featured: boolean;
   imagePath?: string;
 }) {
-  const [imageReady, setImageReady] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
 
   const visual = visuals[project.accent];
@@ -62,23 +61,21 @@ function ProjectVisual({
     <div
       className={`project-visual ${visual.className} ${
         featured ? "project-visual--featured" : ""
-      } ${imageReady ? "project-visual--with-image" : ""}`}
+      }`}
     >
       <div className="project-visual__grid" aria-hidden="true" />
 
-      {!imageFailed && (
+      {!imageFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={image}
           alt={`${project.title} project screenshot`}
-          loading="lazy"
-          onLoad={() => setImageReady(true)}
+          loading={index < 2 ? "eager" : "lazy"}
+          decoding="async"
           onError={() => setImageFailed(true)}
-          className={`project-real-image ${imageReady ? "is-ready" : ""}`}
+          className="project-real-image is-ready"
         />
-      )}
-
-      {!imageReady && (
+      ) : (
         <div
           className="project-browser-mock"
           aria-label={`Visual preview for ${project.title}`}
@@ -202,7 +199,7 @@ export default function Projects({
 
             return (
               <article
-                key={project.title}
+                key={project.slug}
                 className={`project-card group min-w-0 overflow-hidden rounded-[1.65rem] border bg-white/[0.025] sm:rounded-[2rem] ${
                   featured
                     ? "border-purple-200/25 sm:col-span-2"
