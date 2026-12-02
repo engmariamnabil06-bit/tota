@@ -650,3 +650,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   padding: clamp(8px, 1.5vw, 18px);
   background: rgba(8, 7, 13, .24);
 }
+/* Ensure portfolio projects remain visible on touch devices */
+#projects .project-card {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none;
+}
+
+#projects .project-visual {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#projects .project-browser-mock {
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (max-width: 639px) {
+  #projects .project-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  #projects .project-visual {
+    width: 100%;
+  }
+}
