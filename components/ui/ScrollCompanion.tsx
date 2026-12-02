@@ -150,12 +150,8 @@ export default function ScrollCompanion() {
     };
   }, [sayHello]);
 
-  // Desktop scroll and pointer animation.
+  // Scroll positioning and animation.
   useEffect(() => {
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      return;
-    }
-
     const update = () => {
       if (frameRef.current !== null) return;
 
@@ -192,10 +188,8 @@ export default function ScrollCompanion() {
           }
         });
 
-        const nextLabel = activeSection;
-
         setCurrentSection((current) =>
-          current === nextLabel ? current : nextLabel
+          current === activeSection ? current : activeSection
         );
 
         const stage =
@@ -204,12 +198,12 @@ export default function ScrollCompanion() {
         const stageRect = stage?.getBoundingClientRect();
 
         const heroWidth = isPhone
-          ? Math.min(164, viewportWidth * 0.44)
+          ? Math.min(140, viewportWidth * 0.36)
           : isTablet
             ? Math.min(205, viewportWidth * 0.26)
             : Math.min(258, viewportWidth * 0.205);
 
-        const floatWidth = isPhone ? 82 : isTablet ? 105 : 136;
+        const floatWidth = isPhone ? 68 : isTablet ? 105 : 136;
 
         const heroHeight = heroWidth * (444 / 393);
         const floatHeight = floatWidth * (444 / 393);
@@ -236,19 +230,23 @@ export default function ScrollCompanion() {
             )
           : 1;
 
-        const floatLeft = viewportWidth - floatWidth - 18;
+        const floatLeft =
+          viewportWidth - floatWidth - (isPhone ? 7 : 18);
 
-        const floatTop =
-          viewportHeight * (isTablet ? 0.59 : 0.56) -
-          floatHeight * 0.25;
+        const floatTop = isPhone
+          ? viewportHeight - floatHeight - 88
+          : viewportHeight * (isTablet ? 0.59 : 0.56) -
+            floatHeight * 0.25;
 
-        const driftX = reduceMotion
+        // Less movement on mobile.
+        const driftX = reduceMotion || isPhone
           ? 0
           : Math.sin(progress * Math.PI * 2.2) * 10;
 
-        const driftY = reduceMotion
+        const driftY = reduceMotion || isPhone
           ? 0
-          : Math.sin(progress * Math.PI * 2.8 + 0.7) * 13;
+          : Math.sin(progress * Math.PI * 2.8 + 0.7) *
+            (isPhone ? 5 : 13);
 
         const t = exitProgress;
 
@@ -259,22 +257,25 @@ export default function ScrollCompanion() {
 
         rawScale.set(
           lerp(1, 0.98, t) +
-            (reduceMotion
+            (reduceMotion || isPhone
               ? 0
               : Math.sin(progress * Math.PI * 2) * 0.012)
         );
 
-        const baseX = reduceMotion
-          ? 0
-          : Math.sin(progress * Math.PI * 2.1) * 4.5;
+        const baseX =
+          reduceMotion || isPhone
+            ? 0
+            : Math.sin(progress * Math.PI * 2.1) * 4.5;
 
-        const baseY = reduceMotion
-          ? 0
-          : Math.sin(progress * Math.PI * 1.7 + 0.4) * 8.5;
+        const baseY =
+          reduceMotion || isPhone
+            ? 0
+            : Math.sin(progress * Math.PI * 1.7 + 0.4) * 8.5;
 
-        const baseZ = reduceMotion
-          ? 0
-          : Math.sin(progress * Math.PI * 2.6) * 1.8;
+        const baseZ =
+          reduceMotion || isPhone
+            ? 0
+            : Math.sin(progress * Math.PI * 2.6) * 1.8;
 
         scrollRotation.current = {
           x: baseX,
@@ -285,6 +286,7 @@ export default function ScrollCompanion() {
         rawRotateX.set(baseX);
         rawRotateY.set(baseY);
         rawRotateZ.set(baseZ);
+
         rawOpacity.set(1);
 
         const nextMode =
@@ -297,6 +299,8 @@ export default function ScrollCompanion() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (window.innerWidth <= 767) return;
+
       const element = rootRef.current;
 
       if (!element || reduceMotion) return;
@@ -378,8 +382,8 @@ export default function ScrollCompanion() {
   ]);
 
   // Clear timers.
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    return () => {
       if (waveTimer.current !== null) {
         window.clearTimeout(waveTimer.current);
       }
@@ -387,18 +391,15 @@ export default function ScrollCompanion() {
       if (helloTimer.current !== null) {
         window.clearTimeout(helloTimer.current);
       }
-    },
-    []
-  );
+    };
+  }, []);
 
-  // Do not render the animated character on mobile.
-  if (isMobile) return null;
-
-  const imageSource = reduceMotion
-    ? STATIC_AVATAR
-    : isWaving
-      ? WAVE_AVATAR
-      : IDLE_AVATAR;
+  const imageSource =
+    isMobile || reduceMotion
+      ? STATIC_AVATAR
+      : isWaving
+        ? WAVE_AVATAR
+        : IDLE_AVATAR;
 
   return (
     <motion.aside
@@ -436,7 +437,7 @@ export default function ScrollCompanion() {
       <motion.div
         className="scroll-companion__character"
         animate={
-          reduceMotion
+          isMobile || reduceMotion
             ? undefined
             : {
                 y: [0, -5, 0],
