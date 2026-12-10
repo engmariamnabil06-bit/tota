@@ -116,7 +116,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
     <section
       id="projects"
       data-companion-section="Projects"
-      className="relative isolate overflow-hidden bg-[#05010d] py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-[#05010d] py-20 sm:py-28 lg:py-32"
     >
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-24 h-96 w-96 rounded-full bg-purple-700/10 blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-fuchsia-600/[0.06] blur-[140px]" />

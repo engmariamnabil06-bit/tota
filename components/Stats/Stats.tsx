@@ -2,7 +2,7 @@ import { principles } from "@/data/stats";
 
 export default function Stats() {
   return (
-    <section id="stats" data-companion-section="Highlights" aria-label="Working principles" className="relative py-14 sm:py-16">
+    <section id="stats" data-companion-section="Highlights" aria-label="Working principles" className="relative py-16 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-3 px-5 sm:grid-cols-3 sm:px-8">
         {principles.map(({ icon: Icon, title, description }) => (
           <article key={title} className="card-surface flex gap-4 rounded-2xl border p-5 sm:p-6">

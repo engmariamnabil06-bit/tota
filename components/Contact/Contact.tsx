@@ -53,7 +53,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" data-companion-section="Contact" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="contact" data-companion-section="Contact" className="relative overflow-hidden py-28 sm:py-36">
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-purple-700/[0.09] blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-fuchsia-700/[0.07] blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

@@ -37,7 +37,7 @@ export default function Certificates({ items }: CertificatesProps) {
   }, [activeIndex, closeViewer, showNext, showPrevious]);
 
   return (
-    <section id="certificates" data-companion-section="Certificates" className="relative isolate overflow-hidden bg-[#08070d] py-20 sm:py-28 lg:py-32">
+    <section id="certificates" data-companion-section="Certificates" className="relative isolate overflow-hidden bg-[#08070d] py-24 sm:py-32 lg:py-40">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 h-96 w-[42rem] max-w-full -translate-x-1/2 rounded-full bg-purple-700/[0.09] blur-[140px]" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle number="05" badge="Learning milestones" title="Certificates" description="A growing collection of courses, training, and milestones. Select any certificate to view it in detail and navigate through the gallery." />

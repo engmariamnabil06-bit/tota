@@ -13,7 +13,6 @@ import Contact from "@/components/Contact/Contact";
 import Footer from "@/components/Footer/Footer";
 import BackToTop from "@/components/ui/BackToTop";
 import ScrollCompanion from "@/components/ui/ScrollCompanion";
-import SectionRail from "@/components/ui/SectionRail";
 import { projects } from "@/data/projects";
 import { getProjectImageMap } from "@/lib/projectAssets";
 
@@ -33,7 +32,6 @@ export default async function Home() {
     <main className="bg-[#08070d] text-white">
       <Navbar />
       <ScrollCompanion />
-      <SectionRail />
       <Hero />
       <FadeIn><About /></FadeIn>
       <FadeIn><Stats /></FadeIn>

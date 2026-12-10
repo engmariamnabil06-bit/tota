@@ -10,7 +10,7 @@ const focusAreas = [
 
 export default function About() {
   return (
-    <section id="about" data-companion-section="About" className="relative px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+    <section id="about" data-companion-section="About" className="relative px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <div className="mx-auto w-full max-w-7xl">
         <SectionTitle
           number="01"

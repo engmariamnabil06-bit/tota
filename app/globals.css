@@ -1108,3 +1108,8 @@ main > .fade-in-section:nth-of-type(odd) > section {
 .film-meta { display: flex; align-items: center; gap: 16px; }
 .film-count { font-size: 12px; letter-spacing: .18em; color: rgba(246, 243, 251, .45); font-variant-numeric: tabular-nums; }
 .film-count i { font-style: normal; margin: 0 3px; color: rgba(246, 243, 251, .22); }
+
+/* Quieter, more expensive surface: decorative glow sits further back and every
+   section gets more room to breathe. Layout, colours and content are unchanged. */
+main [aria-hidden="true"][class*="blur-["] { opacity: .42; }
+section { scroll-margin-top: 88px; }

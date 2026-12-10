@@ -58,7 +58,7 @@ export default function Skills() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section id="skills" data-companion-section="Technologies" className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+    <section id="skills" data-companion-section="Technologies" className="relative isolate overflow-hidden px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-14 h-96 w-96 rounded-full bg-purple-700/[0.10] blur-[140px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-fuchsia-600/[0.06] blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-purple-700/[0.08] blur-[130px]" />

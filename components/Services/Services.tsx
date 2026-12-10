@@ -49,7 +49,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" data-companion-section="Services" className="relative isolate overflow-hidden bg-[#08070d] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
+    <section id="services" data-companion-section="Services" className="relative isolate overflow-hidden bg-[#08070d] px-5 py-24 sm:px-8 sm:py-32 lg:py-40">
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/[0.10] blur-[145px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-fuchsia-600/[0.07] blur-[145px]" />
       <div className="relative mx-auto max-w-7xl">
