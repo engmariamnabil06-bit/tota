@@ -1113,3 +1113,29 @@ main > .fade-in-section:nth-of-type(odd) > section {
    section gets more room to breathe. Layout, colours and content are unchanged. */
 main [aria-hidden="true"][class*="blur-["] { opacity: .42; }
 section { scroll-margin-top: 88px; }
+
+/* Available-for-work badge, sitting directly under her name. */
+.hero-availability-badge {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid rgba(74,222,128,.30); border-radius: 999px;
+  background: rgba(74,222,128,.07); padding: .42rem .9rem;
+  font-size: .7rem; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: #bbf7d0;
+}
+
+/* Page-wide depth: two soft light blooms and a fine grain so the dark ground
+   reads as material rather than flat colour. Both sit above the sections and
+   never touch the pointer. */
+.page-bloom {
+  position: fixed; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: screen;
+  background:
+    radial-gradient(58rem 42rem at 12% -8%, rgba(124,58,237,.10), transparent 62%),
+    radial-gradient(46rem 34rem at 88% 16%, rgba(217,70,239,.06), transparent 66%),
+    radial-gradient(52rem 40rem at 50% 112%, rgba(99,102,241,.08), transparent 66%);
+}
+.page-grain {
+  position: fixed; inset: 0; z-index: 41; pointer-events: none; opacity: .05; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+@media (prefers-reduced-motion: reduce) { .page-grain, .page-bloom { display: none; } }

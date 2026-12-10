@@ -30,6 +30,8 @@ export default async function Home() {
 
   return (
     <main className="bg-[#08070d] text-white">
+      <div className="page-bloom" aria-hidden="true" />
+      <div className="page-grain" aria-hidden="true" />
       <Navbar />
       <ScrollCompanion />
       <Hero />
