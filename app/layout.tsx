@@ -23,13 +23,13 @@ export const metadata: Metadata = {
     description: "Explore selected projects, technologies, and web experiences by Mariam Nabil.",
     type: "website",
     ...(siteUrl ? { url: siteUrl } : {}),
-    images: [{ url: "/og-card-v2.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Mariam Nabil, Web Developer" }],
+    images: [{ url: "/og-card-v3.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Mariam Nabil, Web Developer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mariam Nabil — Web Developer",
     description: "Explore selected projects and web experiences by Mariam Nabil.",
-    images: [{ url: "/og-card-v2.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Mariam Nabil, Web Developer" }],
+    images: [{ url: "/og-card-v3.jpg", type: "image/jpeg", width: 1200, height: 630, alt: "Mariam Nabil, Web Developer" }],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
