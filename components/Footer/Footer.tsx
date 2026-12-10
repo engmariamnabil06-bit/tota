@@ -11,7 +11,7 @@ export default function Footer() {
         <motion.a href="#home" whileHover={{ y: -2 }} className="portfolio-footer__brand bg-gradient-to-r from-white via-purple-100 to-purple-400 bg-clip-text text-transparent">
           Mariam.
         </motion.a>
-        <p className="text-xs font-semibold tracking-wide text-white/75 sm:text-sm">Full-Stack Developer</p>
+        <p className="text-xs font-semibold tracking-wide text-white/75 sm:text-sm">Web Developer</p>
         <p className="max-w-xl text-[11px] leading-5 text-white/45 sm:text-xs">Building thoughtful web experiences, one iteration at a time.</p>
         <div className="my-2 h-px w-full max-w-2xl bg-gradient-to-r from-transparent via-purple-500/25 to-transparent" />
         <div className="flex flex-col items-center justify-center gap-1 text-[10px] text-white/35 sm:flex-row sm:gap-2 sm:text-[11px]">

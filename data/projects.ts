@@ -3,7 +3,8 @@ export type PortfolioProject = {
   title: string;
   category: string;
   description: string;
-  href: string;
+  summary: string;
+  href?: string;
   /** Put a screenshot at public/projects/<slug>.<webp|png|jpg|jpeg|avif>. Override only when needed. */
   image?: string;
   accent: "space" | "learning" | "mind" | "creative";
@@ -17,6 +18,8 @@ export type PortfolioProject = {
   challenge?: string;
   solution?: string;
   github?: string;
+  /** Short feature bullets for the project explorer. Only publish points your own copy supports. */
+  features?: string[];
 };
 
 /**
@@ -29,8 +32,10 @@ export const projects: PortfolioProject[] = [
     slug: "astroquest",
     title: "AstroQuest · SPACE TWIN",
     category: "NASA Space Apps · Space Research",
-    description: "A space-exploration concept built with the Sohag team. It helps people explore Earth environments such as the Atacama Desert and Haughton Crater as analogues for preparing lunar and Martian research missions.",
-    href: "https://astrooquest.vercel.app/",
+    description: "A space-exploration concept built with the Sohag team at NASA Space Apps. It lets people explore Earth environments such as the Atacama Desert and Haughton Crater as stand-ins for lunar and Martian research sites. My part: Web design lead for the Sohag team, working on the site structure, layout, and integration of the team's content and visual assets. Built with: HTML, CSS, JavaScript.",
+    summary: "A NASA Space Apps site for Earth's space-analog research sites.",
+    href: "https://astroquest-beryl.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/AstroQuest",
     accent: "space",
     label: "Featured · NASA team project",
     previewTitle: "Earth is our first step to space.",
@@ -40,27 +45,44 @@ export const projects: PortfolioProject[] = [
     stack: ["HTML", "CSS", "JavaScript"],
     challenge: "Presenting Earth-analogue environments in a clear, engaging way that connects exploration on Earth with preparation for future lunar and Martian research.",
     solution: "Created an interactive exploration experience around locations such as the Atacama Desert and Haughton Crater, making the research concept easier to navigate and understand.",
+    features: [
+      "Explores Earth environments used as stand-ins for lunar and Martian research sites: the Atacama Desert, Haughton Crater, and volcanic terrain.",
+      "Connects exploration on Earth with preparation for future Moon and Mars missions.",
+      "Brings the Sohag team's NASA Space Apps entry together in one place: site structure, layout, and the team's content and visual assets.",
+    ],
   },
   {
     slug: "ai-learning-guide",
     title: "AI Learning Guide",
     category: "EdTech · Interactive Learning",
-    description: "An interactive learning guide with a skills self-assessment, coding lessons in HTML, CSS, JavaScript and Python, level-based project ideas, progress tracking, and useful learning resources.",
-    href: "https://ai-learning-guidee.vercel.app/",
+    description: "A learning guide that opens with a skills self-assessment, then gives lessons in HTML, CSS, JavaScript and Python, level-based project ideas, progress tracking and a list of resources. Built with: HTML, CSS, JavaScript.",
+    summary: "Self-assessment, lessons and progress tracking in one guide.",
+    href: "https://ai-learning-guide-six.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/AI-Learning-Guide",
     accent: "learning",
     label: "Interactive learning",
     previewTitle: "Learn by building.",
     previewSubtitle: "AI-POWERED LEARNING GUIDE",
     previewCards: ["Assess your skills", "Explore lessons", "Track progress"],
+    stack: ["HTML", "CSS", "JavaScript"],
     challenge: "Help learners identify a starting point and keep learning resources, project practice, and progress in one guided flow.",
     solution: "The guide combines a skills self-assessment, coding lessons across HTML, CSS, JavaScript, and Python, level-based project ideas, progress tracking, and learning resources.",
+    role: "Built the guide and its flow: the self-assessment, the lesson pages, and the progress tracking.",
+    features: [
+      "Opens with a skills self-assessment, so you start at the level you are actually at.",
+      "Lessons in HTML, CSS, JavaScript and Python, with project ideas for each level.",
+      "Progress tracking and a resources list in the same place, so nothing gets lost between tabs.",
+    ],
   },
   {
     slug: "clone-ur-self",
+    stack: ["HTML", "CSS", "JavaScript"],
     title: "Clone Ur Self",
     category: "AI Concept · Personalization",
-    description: "A bilingual Arabic-and-English concept for creating a digital version of yourself, using personality type, goals, decision-making preferences, and current challenges to shape personalized guidance.",
+    description: "A bilingual Arabic and English site that builds a digital version of you from your personality type, goals, decision style and current challenges, then suggests where to start.",
+    summary: "A bilingual site that builds a digital version of you.",
     href: "https://clone-ur-self.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/clone-ur-self",
     accent: "mind",
     label: "Bilingual experience",
     previewTitle: "Meet your digital twin.",
@@ -68,13 +90,22 @@ export const projects: PortfolioProject[] = [
     previewCards: ["Personality profile", "Personal goals", "Decision style"],
     challenge: "Explore how personal goals and decision preferences might shape more relevant digital guidance.",
     solution: "The bilingual concept uses personality type, goals, decision-making preferences, and current challenges as inputs for personalized guidance.",
+    role: "Built the bilingual concept and the flow around it: the inputs it asks for, the profile it builds, and the suggestions it returns.",
+    features: [
+      "Builds a digital version of you from four things: your personality type, your goals, how you make decisions, and what you are dealing with right now.",
+      "Works in Arabic and English, start to finish.",
+      "Ends with somewhere to start instead of a report you have to interpret.",
+    ],
   },
   {
     slug: "lodgy-shenoda",
+    stack: ["HTML", "CSS", "JavaScript"],
     title: "Lodgy Shenoda",
     category: "Creative Portfolio · Graphic Design",
-    description: "A portfolio for a graphic designer and medical student, featuring an editorial-style introduction, a curated gallery of visual identity and campaign work, creative services, and contact details.",
+    description: "A portfolio for a graphic designer and medical student: an editorial introduction, a gallery of identity and campaign work, services, and contact details.",
+    summary: "An editorial portfolio for a graphic designer.",
     href: "https://lodgy-shenoda.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/lodgy",
     accent: "creative",
     label: "Portfolio website",
     previewTitle: "Visual stories, thoughtfully made.",
@@ -82,5 +113,11 @@ export const projects: PortfolioProject[] = [
     previewCards: ["Visual identity", "Social campaign", "Medical awareness"],
     challenge: "Present a creative portfolio that brings visual identity work and campaign projects together with a personal introduction.",
     solution: "An editorial-style introduction leads into a curated gallery, creative services, and contact details.",
+    role: "Built the site: the editorial layout, the gallery, and the services and contact sections.",
+    features: [
+      "Opens with an editorial introduction instead of a standard bio block.",
+      "A gallery that puts identity work and campaign projects in one place.",
+      "Services and contact details on the same site, so a client can go from looking to getting in touch.",
+    ],
   },
 ];

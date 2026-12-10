@@ -16,7 +16,7 @@ export default function SectionTitle({
   description,
 }: SectionTitleProps) {
   return (
-    <div className="relative mb-16 text-center sm:mb-20">
+    <div className="relative mb-12 text-center sm:mb-14">
 
       {/* Background Number */}
       <motion.div
@@ -59,7 +59,10 @@ export default function SectionTitle({
           bg-purple-500/10
           px-4
           py-2.5
+          text-[13px]
+          tracking-[0.01em]
           backdrop-blur-md
+          sm:text-sm
         "
       >
 
@@ -103,7 +106,7 @@ export default function SectionTitle({
           z-10
           mx-auto
           mt-6
-          max-w-2xl
+          max-w-[56ch]
           text-base
           leading-7 sm:text-lg sm:leading-8
           text-gray-400

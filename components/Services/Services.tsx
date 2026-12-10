@@ -9,7 +9,7 @@ const services = [
     number: "01",
     title: "Landing Pages",
     type: "Launch · Promote · Convert",
-    description: "Focused, responsive one-page websites for products, campaigns, services, and new ideas — with clear messaging and purposeful calls to action.",
+    description: "One page that has to explain the offer and earn the click.",
     points: ["Responsive page structure", "Clear content hierarchy", "Contact and CTA sections"],
     Icon: PanelsTopLeft,
   },
@@ -17,7 +17,7 @@ const services = [
     number: "02",
     title: "Business Websites",
     type: "Present · Explain · Connect",
-    description: "Multi-section websites that help a business explain what it offers, build trust, showcase its work, and make it easy for customers to get in touch.",
+    description: "Services, work and contact in one place, so a customer can decide without calling.",
     points: ["Service and about pages", "Project or gallery sections", "Contact experience"],
     Icon: BriefcaseBusiness,
   },
@@ -25,7 +25,7 @@ const services = [
     number: "03",
     title: "Portfolios",
     type: "Personal brand · Showcase",
-    description: "Personal portfolio websites for developers, designers, and independent professionals, built to present skills, selected work, and credentials clearly.",
+    description: "Your work in front of the reader, with the contact details easy to find.",
     points: ["Project presentation", "Skills and certificates", "Professional contact links"],
     Icon: Palette,
   },
@@ -33,7 +33,7 @@ const services = [
     number: "04",
     title: "Platforms & Web Apps",
     type: "Organize · Manage · Scale",
-    description: "Interactive web experiences with reusable interfaces and connected application logic — such as portals, dashboards, and learning or service platforms.",
+    description: "Portals, dashboards and learning platforms, with the data behind them.",
     points: ["Frontend and backend flows", "Forms and data-driven views", "Responsive user experience"],
     Icon: LayoutDashboard,
   },
@@ -41,7 +41,7 @@ const services = [
     number: "05",
     title: "Website Improvements",
     type: "Refine · Improve · Maintain",
-    description: "Targeted updates to existing websites, from responsive fixes and interface refinements to improving navigation, interactions, and usability.",
+    description: "Fixes to a site that already exists: mobile layout, navigation, and the parts that slow people down.",
     points: ["Responsive adjustments", "UI and interaction polish", "Content and layout updates"],
     Icon: Wrench,
   },
@@ -53,7 +53,7 @@ export default function Services() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-700/[0.10] blur-[145px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-fuchsia-600/[0.07] blur-[145px]" />
       <div className="relative mx-auto max-w-7xl">
-        <SectionTitle number="06" badge="What I can build" title="Services" description="From a focused landing page to a complete web platform, I build responsive digital experiences around the needs of each project." />
+        <SectionTitle number="04" badge="What I can build" title="Services" description="From a focused landing page to a complete web platform, I build responsive digital experiences around the needs of each project." />
 
         <div className="services-grid mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {services.map(({ number, title, type, description, points, Icon }, index) => (
@@ -97,7 +97,7 @@ export default function Services() {
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-purple-200/[0.09] text-purple-200"><BriefcaseBusiness size={17} /></span>
             <div>
               <h3 className="text-sm font-semibold text-white">Have a project in mind?</h3>
-              <p className="mt-1 text-xs leading-6 text-white/48">Tell me what you are planning, and we can discuss the right scope for it.</p>
+              <p className="mt-1 text-xs leading-6 text-white/48">Tell me what you&apos;re building and I&apos;ll tell you what it takes.</p>
             </div>
           </div>
           <a href="#contact" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-purple-200 px-5 text-xs font-semibold text-[#17111f] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-purple-200">

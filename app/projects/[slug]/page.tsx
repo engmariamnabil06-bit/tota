@@ -68,8 +68,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-white/60 sm:text-base sm:leading-8">{project.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-purple-200 px-5 text-sm font-semibold text-[#17111f] shadow-[0_10px_35px_rgba(167,139,250,.16)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-200">Visit live project <ArrowUpRight size={16} /></a>
-              {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.025] px-5 text-sm text-white/75 transition hover:border-purple-200/35 hover:text-white"><ExternalLink size={15} /> View GitHub</a>}
+              {project.href && (<a href={project.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-purple-200 px-5 text-sm font-semibold text-[#17111f] shadow-[0_10px_35px_rgba(167,139,250,.16)] transition hover:-translate-y-0.5 hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-200">Visit live project <ArrowUpRight size={16} /></a>)}
             </div>
           </div>
 
@@ -87,7 +86,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
               </div>}
               <div>
                 <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">Project link</p>
-                <a href={project.href} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex max-w-full items-center gap-2 break-all text-sm text-purple-100/85 transition hover:text-white">{project.href.replace(/^https?:\/\//, "").replace(/\/$/, "")} <ArrowUpRight size={14} className="shrink-0" /></a>
+                {project.href && (<a href={project.href} target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-flex max-w-full items-center gap-2 break-all text-sm text-purple-100/85 transition hover:text-white">{(project.href ?? "").replace(/^https?:\/\//, "").replace(/\/$/, "")} <ArrowUpRight size={14} className="shrink-0" /></a>)}
               </div>
             </div>
           </aside>

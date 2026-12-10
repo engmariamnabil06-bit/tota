@@ -3,9 +3,9 @@ import { ArrowUpRight, Braces, Layers3, Workflow } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const focusAreas = [
-  { icon: Layers3, title: "Frontend experiences", text: "Responsive, accessible interfaces with clear visual structure and thoughtful interactions." },
-  { icon: Workflow, title: "Backend functionality", text: "Application logic, APIs, and the connections that make a product work beyond the screen." },
-  { icon: Braces, title: "End-to-end thinking", text: "A full-product mindset: from understanding an idea to building, refining, and improving it." },
+  { icon: Layers3, title: "Front-end", text: "Layouts that hold up on a phone, a clear reading order, and interactions that stay out of the way." },
+  { icon: Workflow, title: "Data and logic", text: "Accounts, saved progress, forms, and the connections that make a page do something rather than only show something." },
+  { icon: Braces, title: "Business first", text: "Studying Business Administration, I start from the goal and the audience, not the framework." },
 ];
 
 export default function About() {
@@ -32,20 +32,20 @@ export default function About() {
           </div>
 
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.23em] text-purple-200/70">Full-Stack Developer</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.23em] text-purple-200/70">Web Developer</p>
             <h3 className="mt-4 max-w-3xl text-3xl font-medium leading-tight tracking-[-0.055em] text-white sm:text-4xl lg:text-[2.7rem]">
-              I build the experience people see — and the systems that power it.
+              I build the part people see, and I connect it to what runs behind it.
             </h3>
             <p className="mt-6 text-sm leading-8 text-white/60 sm:text-base">
-              With 2+ years of hands-on experience, I enjoy the complete web development process. On the frontend, I focus on clean, responsive interfaces and smooth user experiences. On the backend, I work with application logic, APIs, and data management to connect everything into one product.
+              Most of my work is front-end: layout, responsive behaviour, and the details that make a page easy to use. Where a project needed it, I built the other side too: accounts, saved progress, forms, and the logic that ties them together. My latest project, a learning platform for my programming sessions, runs on Next.js and Supabase.
             </p>
             <p className="mt-4 text-sm leading-8 text-white/60 sm:text-base">
-              I enjoy learning by building real projects, exploring new technologies, and improving the details that make a digital product easier and more enjoyable to use.
+              I&apos;m in my third year of Business Administration, so I ask who the site is for and what it should get them to do before I open an editor. I also teach beginner programming, which keeps my basics honest: if I can&apos;t explain it simply, I don&apos;t know it well enough yet.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {focusAreas.map(({ icon: Icon, title, text }) => (
-                <article key={title} className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 transition hover:-translate-y-1 hover:border-purple-200/20 hover:bg-purple-200/[0.035]">
+                <article key={title} className="card-surface rounded-2xl border p-4 transition hover:-translate-y-1 hover:border-purple-200/20">
                   <Icon size={19} className="text-purple-200" strokeWidth={1.6} />
                   <h4 className="mt-4 text-sm font-medium text-white">{title}</h4>
                   <p className="mt-2 text-xs leading-6 text-white/45">{text}</p>

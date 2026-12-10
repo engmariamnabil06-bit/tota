@@ -9,7 +9,7 @@ export const contactInfo = [
     {
   icon: FaWhatsapp,
   title: "WhatsApp",
-  value: "+20 1202873220",
+  value: "Opens a chat directly",
   link: "https://wa.me/201202873220",
 },
   {
@@ -29,7 +29,7 @@ export const contactInfo = [
   {
     icon: FaLinkedin,
     title: "LinkedIn",
-    value: "LinkedIn profile",
+    value: "Mariam Nabil",
     link: "https://www.linkedin.com/in/mariam-nabil-ba719a352?trk=contact-info",
   },
 

@@ -57,14 +57,14 @@ export default function Contact() {
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-purple-700/[0.09] blur-[130px]" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-fuchsia-700/[0.07] blur-[130px]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionTitle number="09" badge="Let's Connect" title="Contact Me" description="Have a project, opportunity, or idea in mind? Send me a message and let's talk." />
+        <SectionTitle number="06" badge="Let's Connect" title="Contact Me" description="Have a project, opportunity, or idea in mind? Send me a message and let's talk." />
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-12">
-          <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="rounded-[1.75rem] border border-white/10 bg-white/[0.035] p-5 sm:p-8">
+          <motion.form onSubmit={handleSubmit} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55 }} className="card-surface rounded-[1.75rem] border p-5 sm:p-8">
             <div className="mb-7">
               <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-purple-200/70"><Mail size={14} /> Direct email delivery</span>
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.04em] text-white sm:text-3xl">Send me a message</h3>
-              <p className="mt-2 text-sm leading-6 text-white/45">Your message will be delivered to my inbox. I can reply directly to the email address you enter.</p>
+              <p className="mt-2 text-sm leading-6 text-white/45">Tell me what you need, how soon, and roughly what budget you have in mind. I&apos;ll reply by email.</p>
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2">
@@ -101,12 +101,12 @@ export default function Contact() {
             <div className="rounded-[1.75rem] border border-purple-200/15 bg-gradient-to-br from-purple-300/[0.09] to-white/[0.02] p-6 sm:p-8">
               <span className="text-xs uppercase tracking-[0.22em] text-purple-200/70">Elsewhere online</span>
               <h3 className="mt-4 text-2xl font-medium tracking-[-0.04em] text-white">Find me around the web.</h3>
-              <p className="mt-3 text-sm leading-7 text-white/50">You can also reach me directly or explore my professional profiles and work.</p>
+              <p className="mt-3 text-sm leading-7 text-white/50">Hiring for a junior role or an internship? Email me at eng.mariam.nabil06@gmail.com with the role, and I&apos;ll send my CV.</p>
             </div>
             {contactInfo.map((item, index) => {
               const Icon = item.icon;
               return (
-                <motion.a key={item.title} href={item.link} target={item.title === "Email" ? undefined : "_blank"} rel={item.title === "Email" ? undefined : "noopener noreferrer"} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: index * 0.07 }} className="group flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-0.5 hover:border-purple-200/25 hover:bg-white/[0.045]">
+                <motion.a key={item.title} href={item.link} target={item.title === "Email" ? undefined : "_blank"} rel={item.title === "Email" ? undefined : "noopener noreferrer"} initial={{ opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: index * 0.07 }} className="card-surface group flex items-center justify-between gap-4 rounded-2xl border p-5 transition hover:-translate-y-0.5 hover:border-purple-200/25">
                   <span className="flex min-w-0 items-center gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-200/10 bg-purple-200/[0.06] text-purple-200"><Icon size={20} /></span>
                     <span className="min-w-0"><span className="block text-sm font-medium text-white">{item.title}</span><span className="mt-1 block truncate text-xs text-white/45">{item.value}</span></span>

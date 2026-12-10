@@ -499,7 +499,7 @@ body {
 .availability-indicator { position: relative; display: inline-flex; width: 9px; height: 9px; flex: 0 0 auto; align-items: center; justify-content: center; }
 .availability-indicator__dot { position: relative; z-index: 1; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 9px rgba(74,222,128,.9), 0 0 18px rgba(74,222,128,.4); }
 .availability-indicator__pulse { position: absolute; inset: 0; border-radius: 50%; background: #4ade80; animation: availability-pulse 1.8s ease-out infinite; }
-.site-nav__progress { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; overflow: hidden; background: transparent; pointer-events: none; }
+.site-nav__progress { position: absolute; inset-inline: 0; bottom: -1px; height: 2px; overflow: hidden; background: rgba(255,255,255,.055); pointer-events: none; }
 .site-nav__progress span { display: block; width: 100%; height: 100%; transform-origin: left center; background: linear-gradient(90deg, #a78bfa, #d946ef); box-shadow: 0 0 10px rgba(192,132,252,.6); }
 a[href], button:not(:disabled) { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
@@ -600,40 +600,46 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   z-index: 100;
   top: 0;
   left: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
   opacity: 0;
   pointer-events: none;
   will-change: transform;
   mix-blend-mode: screen;
+  transition: opacity .2s ease;
 }
 .custom-cursor.is-visible { opacity: 1; }
 .custom-cursor__ring {
   position: absolute;
   inset: 0;
-  border: 1px solid rgba(216,180,254,.82);
+  border: 1.5px solid rgba(228, 208, 255, .92);
   border-radius: 50%;
-  background: rgba(168,85,247,.08);
-  box-shadow: 0 0 16px rgba(168,85,247,.18), inset 0 0 10px rgba(216,180,254,.08);
-  transition: transform .18s ease, background .18s ease, border-color .18s ease;
+  background: radial-gradient(circle at 50% 50%, rgba(168, 85, 247, .16) 0%, rgba(168, 85, 247, .04) 62%, transparent 72%);
+  box-shadow: 0 0 18px rgba(168, 85, 247, .28), 0 0 3px rgba(240, 226, 255, .55), inset 0 0 12px rgba(216, 180, 254, .12);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), border-color .22s ease, box-shadow .22s ease, background .22s ease;
 }
 .custom-cursor__dot {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 4px;
-  height: 4px;
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
-  background: #f5eaff;
-  box-shadow: 0 0 12px #c084fc;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(192, 132, 252, .95), 0 0 3px rgba(255, 255, 255, .9);
   transform: translate(-50%, -50%);
+  transition: transform .22s cubic-bezier(.16, 1, .3, 1), box-shadow .22s ease;
 }
 .custom-cursor.is-interactive .custom-cursor__ring {
-  transform: scale(1.5);
-  border-color: rgba(244,226,255,.95);
-  background: rgba(192,132,252,.16);
+  transform: scale(1.45);
+  border-color: rgba(248, 240, 255, .98);
+  background: radial-gradient(circle at 50% 50%, rgba(192, 132, 252, .24) 0%, rgba(192, 132, 252, .06) 62%, transparent 72%);
+  box-shadow: 0 0 26px rgba(192, 132, 252, .45), 0 0 4px rgba(248, 240, 255, .8), inset 0 0 16px rgba(216, 180, 254, .2);
 }
+.custom-cursor.is-interactive .custom-cursor__dot { transform: translate(-50%, -50%) scale(.78); }
+.custom-cursor.is-pressed .custom-cursor__ring { transform: scale(.82); }
+.custom-cursor.is-pressed.is-interactive .custom-cursor__ring { transform: scale(1.18); }
 @media (max-width: 639px) {
   .scroll-companion__section-label { bottom: -15%; padding: 6px 9px; font-size: 9px; }
   .project-visual { min-height: 205px; }
@@ -679,3 +685,426 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     width: 100%;
   }
 }
+/* ---------- Scroll feel: one screen per gesture, soft cross-fade entrance ----------
+   Matches the reference site's step-per-gesture movement and its 0.4s ease-in-out
+   fade with a 0.3s hand-off, without turning the page into a fixed slide deck. */
+.fade-in-section {
+  transition: opacity 0.4s ease-in-out 0.4s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-ready .fade-in-section:not(.is-visible) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-section {
+    transition: none;
+  }
+}
+
+
+/* Projects showcase: the screenshot fills the card edge to edge.
+   The source images are 1900x920, so a 2.05 ratio shows all of it with no crop. */
+#projects .project-visual {
+  aspect-ratio: 2.05 / 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+#projects .project-real-image {
+  object-fit: contain;
+  object-position: center;
+  padding: 0;
+  background: transparent;
+}
+
+#projects .project-visual__stamp,
+#projects .project-featured-tag,
+#projects .project-visual__index {
+  z-index: 3;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .9);
+}
+
+@media (max-width: 639px) {
+  #projects .project-visual {
+    aspect-ratio: 2.05 / 1;
+  }
+}
+
+
+/* Carousel cards: nothing sits on top of the screenshot, and the card ends
+   right under the Explore pill. */
+#projects .project-visual__stamp,
+#projects .project-visual__index,
+#projects .project-featured-tag {
+  display: none;
+}
+
+
+/* ==========================================================================
+   Visual polish pass (depth and light, section rhythm, card surfaces).
+   Palette, copy, structure and every interaction stay exactly as they were.
+   ========================================================================== */
+
+/* ---- 1. Hero: a light rig so the scene has a source and a floor ---------- */
+
+/* Fine grain over the hero gradient: removes banding and gives the dark
+   background a physical texture instead of flat black. */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.4'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  mix-blend-mode: soft-light;
+}
+
+/* Vignette: darkens the edges so the lit centre actually reads as lit. */
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 78% 68% at 62% 44%, transparent 40%, rgba(2, 1, 7, .58) 100%);
+}
+
+/* Key light behind the character: a tighter, brighter core than the halo. */
+.hero-scene__keylight {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 44%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 205, 255, .30), rgba(167, 139, 250, .14) 36%, rgba(88, 28, 135, .05) 60%, transparent 74%);
+  filter: blur(14px);
+  animation: hero-keylight 7.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Light pooling on the floor, under her feet. */
+.hero-scene__floorlight {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 2%;
+  width: 82%;
+  height: 26%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(216, 180, 254, .26), rgba(168, 85, 247, .10) 44%, transparent 72%);
+  filter: blur(15px);
+  pointer-events: none;
+}
+
+/* Contact shadow: the small dark core that plants her on the lit floor. */
+.hero-scene__contact {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 2.5%;
+  width: 30%;
+  height: 6%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(2, 0, 6, .62), rgba(2, 0, 6, .22) 52%, transparent 74%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* The orbit rings catch the light on one side instead of reading as flat lines. */
+.hero-scene__orbit::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(from 196deg, transparent 0deg, rgba(240, 228, 255, .55) 32deg, rgba(240, 228, 255, .06) 74deg, transparent 108deg, transparent 360deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.8px), #000 calc(100% - 1.1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.8px), #000 calc(100% - 1.1px));
+  pointer-events: none;
+}
+
+.hero-name-accent { text-shadow: 0 0 56px rgba(168, 85, 247, .38); }
+
+@keyframes hero-keylight {
+  0%, 100% { opacity: .72; transform: translate(-50%, -50%) scale(.97); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scene__keylight { animation: none !important; }
+}
+
+/* ---- 2. Section rhythm: an edge and a measure at every boundary --------- */
+
+/* Hairline at the top of each revealed section, so one section ends and the
+   next begins instead of the page reading as one long slab. */
+.fade-in-section > section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(196, 181, 253, .2) 16%, rgba(216, 180, 254, .26) 50%, rgba(196, 181, 253, .2) 84%, transparent);
+}
+
+/* Alternating plates: every other section sits one step lighter, so the page
+   changes ground as you scroll instead of running as one flat field.
+   A background-image layers over each section's own colour, so nothing in the
+   markup changes and no section loses its base tone. */
+main > .fade-in-section:nth-of-type(odd) > section {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .030) 0%, rgba(255, 255, 255, .016) 46%, rgba(255, 255, 255, .004) 100%);
+}
+
+/* ---- 3. Card surfaces: one lit surface for every card on the page ------- */
+
+.card-surface,
+.service-card,
+.project-card,
+.certificate-slide {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .058) 0%, rgba(255, 255, 255, .022) 34%, rgba(255, 255, 255, .012) 100%);
+  border-color: rgba(255, 255, 255, .095);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .075),
+    0 24px 60px -34px rgba(0, 0, 0, .9),
+    0 2px 8px rgba(0, 0, 0, .22);
+}
+
+.service-card:hover,
+.project-card:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .1),
+    0 34px 80px -36px rgba(0, 0, 0, .95),
+    0 0 60px -26px rgba(168, 85, 247, .45);
+}
+
+/* The active project card sits forward; its neighbours fall back. */
+#projects .project-card[data-active="true"] {
+  border-color: rgba(196, 181, 253, .24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .1),
+    0 44px 100px -46px rgba(0, 0, 0, .95),
+    0 0 80px -30px rgba(168, 85, 247, .5);
+}
+
+#projects .project-card[data-active="false"] {
+  filter: saturate(.9) brightness(.88);
+}
+
+/* The floor the project row stands on. */
+.project-row-floor {
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  bottom: 34px;
+  width: min(900px, 80%);
+  height: 200px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, .18), rgba(88, 28, 135, .06) 46%, transparent 72%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+
+
+/* ---- Opening beat: her name resolves, then the veil lifts off the hero ---- */
+.intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 62% 52% at 50% 46%, #150d22 0%, #0b0713 46%, #08070d 78%);
+  transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
+}
+.intro-veil.is-leaving {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+}
+.intro-veil__inner {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+.intro-veil__name {
+  margin: 0;
+  font-size: clamp(2rem, 6.4vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -.06em;
+  color: #f6f3fb;
+  animation: intro-name .62s cubic-bezier(.2, .8, .2, 1) both;
+}
+.intro-veil__name span {
+  background: linear-gradient(105deg, #f3eaff 0%, #c4a4ff 42%, #a855f7 75%, #e879f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.intro-veil__rule {
+  display: block;
+  width: min(190px, 42vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 180, 254, .75), transparent);
+  animation: intro-rule .78s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes intro-name {
+  from { opacity: .12; filter: blur(13px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes intro-rule {
+  from { opacity: 0; transform: scaleX(.2); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-veil { display: none !important; }
+}
+
+/* Progress bar: rounded leading edge, softer bloom, sits tight under the nav. */
+.site-nav__progress span {
+  position: relative;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(192, 132, 252, .55);
+}
+.site-nav__progress span::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  background: radial-gradient(circle, rgba(250, 220, 255, 1) 0%, rgba(232, 121, 249, .8) 34%, rgba(168, 85, 247, .35) 62%, transparent 78%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.site-nav__progress[data-running='true'] span::after { opacity: 1; }
+
+/* Projects filmstrip: tall cards, sideways snap scroll, dots + arrows. */
+.film-strip {
+  display: flex;
+  gap: 32px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 6px 0 18px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, .32) transparent;
+}
+.film-strip:active { cursor: grabbing; }
+.film-strip::-webkit-scrollbar { height: 5px; }
+.film-strip::-webkit-scrollbar-track { background: rgba(255, 255, 255, .04); border-radius: 99px; }
+.film-strip::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, .32); border-radius: 99px; }
+.film-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(230px, 28vw, 330px);
+  aspect-ratio: 3 / 4.05;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  background: #0d0a15;
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1), border-color .45s ease;
+}
+.film-card:hover { transform: translateY(-4px); border-color: rgba(196, 181, 253, .35); }
+.film-card__bleed {
+  position: absolute;
+  inset: -14%;
+  width: 128%;
+  height: 128%;
+  object-fit: cover;
+  filter: blur(26px) saturate(1.15);
+  opacity: .5;
+}
+.film-card__shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10.4;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.film-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 7, 13, 0) 30%, rgba(8, 7, 13, .35) 55%, rgba(8, 7, 13, .9) 82%, #08070d 100%);
+}
+.film-card__meta {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 18px 18px;
+}
+.film-card__name { font-size: 17px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #f6f3fb; }
+.film-card__cat { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(232, 223, 255, .6); }
+.film-card__cta { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #e8dfff; opacity: .85; transition: gap .3s ease, opacity .3s ease; }
+.film-card:hover .film-card__cta { gap: 9px; opacity: 1; }
+.film-card__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(232, 223, 255, .8);
+  background: linear-gradient(160deg, #1a1230, #0d0a15 70%);
+}
+.film-controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 8px; }
+.film-dots { display: flex; align-items: center; gap: 8px; }
+.film-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(246, 243, 251, .22);
+  transition: width .35s cubic-bezier(.16, 1, .3, 1), background .35s ease;
+}
+.film-dot:hover { background: rgba(246, 243, 251, .45); }
+.film-dot.is-active { width: 26px; background: linear-gradient(90deg, #a78bfa, #d946ef); }
+.film-arrows { display: flex; gap: 10px; }
+.film-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  background: rgba(255, 255, 255, .06);
+  color: #f6f3fb;
+  transition: background .3s ease, border-color .3s ease, opacity .3s ease;
+}
+.film-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .12); border-color: rgba(196, 181, 253, .4); }
+.film-arrow:disabled { opacity: .28; cursor: default; }
+@media (max-width: 640px) {
+  .film-strip { gap: 14px; }
+  .film-card { width: 240px; }
+  .film-arrow { width: 38px; height: 38px; }
+}
+
+.film-meta { display: flex; align-items: center; gap: 16px; }
+.film-count { font-size: 12px; letter-spacing: .18em; color: rgba(246, 243, 251, .45); font-variant-numeric: tabular-nums; }
+.film-count i { font-style: normal; margin: 0 3px; color: rgba(246, 243, 251, .22); }
