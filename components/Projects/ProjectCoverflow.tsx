@@ -68,7 +68,7 @@ function CircleArt({
 
   return (
     <span
-      className={`relative grid h-[124px] w-[124px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[164px] sm:w-[164px] lg:h-[208px] lg:w-[208px] ${
+      className={`relative grid h-[140px] w-[140px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[190px] sm:w-[190px] lg:h-[248px] lg:w-[248px] ${
         isActive ? `border-purple-200/45 ${glow}` : "border-white/10"
       } ${accent}`}
     >
@@ -142,7 +142,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
           }}
           className="relative mt-10 select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-purple-200/60 sm:mt-14"
         >
-          <div className="relative h-[330px] sm:h-[400px] lg:h-[440px]">
+          <div className="relative h-[380px] sm:h-[470px] lg:h-[560px]">
             {projects.map((project, index) => {
               let offset = index - active;
               const half = projects.length / 2;
@@ -150,8 +150,8 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               if (offset < -half) offset += projects.length;
               const distance = Math.abs(offset);
               const isActive = offset === 0;
-              const scale = [1, 0.8, 0.66, 0.58][Math.min(distance, 3)];
-              const opacity = [1, 0.6, 0.34, 0.2][Math.min(distance, 3)];
+              const scale = [1, 0.56, 0.46, 0.4][Math.min(distance, 3)];
+              const opacity = [1, 0.75, 0.5, 0.3][Math.min(distance, 3)];
               const accent = ACCENTS[project.accent] ?? ACCENTS.space;
               const glow = GLOWS[project.accent] ?? GLOWS.space;
 
@@ -191,7 +191,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[236px] sm:w-[300px] lg:w-[352px]"
+                  className="absolute left-1/2 top-1/2 w-[240px] sm:w-[310px] lg:w-[400px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 68%)) scale(${scale})`,
                     opacity,

@@ -1089,15 +1089,15 @@ main > .fade-in-section:nth-of-type(odd) > section {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 52px;
+  height: 52px;
   border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, .15);
-  background: rgba(255, 255, 255, .06);
-  color: #f6f3fb;
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: #262429;
+  color: #ffffff;
   transition: background .3s ease, border-color .3s ease, opacity .3s ease;
 }
-.film-arrow:hover:not(:disabled) { background: rgba(255, 255, 255, .12); border-color: rgba(196, 181, 253, .4); }
+.film-arrow:hover:not(:disabled) { background: #34313a; border-color: rgba(196, 181, 253, .35); }
 .film-arrow:disabled { opacity: .28; cursor: default; }
 @media (max-width: 640px) {
   .film-strip { gap: 14px; }
