@@ -8,11 +8,11 @@
 export type TechEntry = { logo: string; site: string };
 
 export const TECH: Record<string, TechEntry> = {
-  html: { logo: "/tech/html5.svg", site: "https://html.spec.whatwg.org/" },
-  html5: { logo: "/tech/html5.svg", site: "https://html.spec.whatwg.org/" },
-  css: { logo: "/tech/css3.svg", site: "https://www.w3.org/Style/CSS/" },
-  css3: { logo: "/tech/css3.svg", site: "https://www.w3.org/Style/CSS/" },
-  javascript: { logo: "/tech/javascript.svg", site: "https://tc39.es/ecma262/" },
+  html: { logo: "/tech/html5.svg", site: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+  html5: { logo: "/tech/html5.svg", site: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+  css: { logo: "/tech/css3.svg", site: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  css3: { logo: "/tech/css3.svg", site: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+  javascript: { logo: "/tech/javascript.svg", site: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
   typescript: { logo: "/tech/typescript.svg", site: "https://www.typescriptlang.org/" },
   react: { logo: "/tech/react.svg", site: "https://react.dev/" },
   "next.js": { logo: "/tech/nextjs.svg", site: "https://nextjs.org/" },
