@@ -29,6 +29,7 @@ export const TECH: Record<string, TechEntry> = {
   express: { logo: "/tech/express.svg", site: "https://expressjs.com/" },
   supabase: { logo: "/tech/supabase.svg", site: "https://supabase.com/" },
   git: { logo: "/tech/git.svg", site: "https://git-scm.com/" },
+  github: { logo: "/tech/github.svg", site: "https://github.com/" },
   figma: { logo: "/tech/figma.svg", site: "https://www.figma.com/" },
   "google fonts": { logo: "/tech/googlefonts.svg", site: "https://fonts.google.com/" },
   googlefonts: { logo: "/tech/googlefonts.svg", site: "https://fonts.google.com/" },
