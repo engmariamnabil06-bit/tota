@@ -29,6 +29,30 @@ export type PortfolioProject = {
  */
 export const projects: PortfolioProject[] = [
   {
+    slug: "souqna",
+    stack: ["Next.js", "React", "Tailwind CSS", "Prisma", "PostgreSQL"],
+    title: "Souqna · سوقنا",
+    category: "Marketplace · Full-stack",
+    description: "A multi-vendor Arabic marketplace with a storefront, a seller dashboard, a courier side and an admin view of orders and payouts. Shoppers browse by category or search, add to a cart and check out with cash on delivery, and every seller manages their own products and orders. Built with: Next.js, React, Tailwind CSS, Prisma and PostgreSQL.",
+    summary: "A full-stack Arabic marketplace with a storefront, seller and courier flows.",
+    href: "https://souqna-matgark.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/souqna",
+    accent: "space",
+    label: "Featured · Full-stack build",
+    previewTitle: "Everything you want, in one souq.",
+    previewSubtitle: "ARABIC MARKETPLACE · سوقنا",
+    previewCards: ["Browse the catalog", "Seller dashboard", "Cash on delivery"],
+    challenge: "An Arabic marketplace has to be built right to left from the start, and an order has to stay inside one store and one country because shipping and settlement differ per market. It also has to stay readable for a seller who is not technical.",
+    solution: "One Next.js app with server routes for products, orders and payouts, a Prisma schema shared by the storefront and the dashboards, and an Arabic RTL interface written in Arabic first rather than translated afterwards.",
+    role: "Built it end to end: the RTL interface, the API routes, the database schema, the seller and courier dashboards, and the order and payout ledger.",
+    features: [
+      "Storefront with category filters, search, a cart and checkout, priced in the selected market's own currency.",
+      "Seller dashboard to publish products, adjust stock, and move orders through preparation and delivery.",
+      "Cash on delivery and manual bank transfer, with a ledger that tracks the platform commission and what each seller and courier is owed.",
+      "22 Arab markets in the picker, with products and prices filtered to the market the visitor chooses.",
+    ],
+  },
+  {
     slug: "astroquest",
     title: "AstroQuest · SPACE TWIN",
     category: "NASA Space Apps · Space Research",
