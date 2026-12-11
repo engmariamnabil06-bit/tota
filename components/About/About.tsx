@@ -37,7 +37,7 @@ export default function About() {
               I build the part people see, and I connect it to what runs behind it.
             </h3>
             <p className="mt-6 text-sm leading-8 text-white/60 sm:text-base">
-              Most of my work is front-end: layout, responsive behaviour, and the details that make a page easy to use. Where a project needed it, I built the other side too: accounts, saved progress, forms, and the logic that ties them together. My latest project, a learning platform for my programming sessions, runs on Next.js and Supabase.
+              Most of my work is front-end: layout, responsive behaviour, and the details that make a page easy to use. Where a project needed it, I built the other side too: accounts, saved progress, forms, and the logic that ties them together. My latest project, a learning platform for my programming sessions, runs on Next.js, with Prisma for the database, Clerk for accounts and Cloudinary for images.
             </p>
             <p className="mt-4 text-sm leading-8 text-white/60 sm:text-base">
               I&apos;m in my third year of Business Administration, so I ask who the site is for and what it should get them to do before I open an editor. I also teach beginner programming, which keeps my basics honest: if I can&apos;t explain it simply, I don&apos;t know it well enough yet.
