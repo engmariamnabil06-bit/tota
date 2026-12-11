@@ -150,7 +150,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               if (offset < -half) offset += projects.length;
               const distance = Math.abs(offset);
               const isActive = offset === 0;
-              const scale = [1, 0.56, 0.46, 0.4][Math.min(distance, 3)];
+              const scale = [1, 0.56, 0.44, 0.34][Math.min(distance, 3)];
               const opacity = [1, 0.75, 0.5, 0.3][Math.min(distance, 3)];
               const accent = ACCENTS[project.accent] ?? ACCENTS.space;
               const glow = GLOWS[project.accent] ?? GLOWS.space;
@@ -191,7 +191,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[200px] sm:w-[250px] lg:w-[300px]"
+                  className="absolute left-1/2 top-1/2 w-[190px] sm:w-[230px] lg:w-[250px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 68%)) scale(${scale})`,
                     opacity,
