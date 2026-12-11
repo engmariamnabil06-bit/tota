@@ -5,7 +5,7 @@
  * so they use the official white version of their own mark to stay readable on
  * the dark cards.
  */
-export type TechEntry = { logo: string; site: string };
+export type TechEntry = { logo?: string; site: string };
 
 export const TECH: Record<string, TechEntry> = {
   html: { logo: "/tech/html5.svg", site: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
@@ -30,9 +30,23 @@ export const TECH: Record<string, TechEntry> = {
   supabase: { logo: "/tech/supabase.svg", site: "https://supabase.com/" },
   git: { logo: "/tech/git.svg", site: "https://git-scm.com/" },
   figma: { logo: "/tech/figma.svg", site: "https://www.figma.com/" },
+  "google fonts": { logo: "/tech/googlefonts.svg", site: "https://fonts.google.com/" },
+  googlefonts: { logo: "/tech/googlefonts.svg", site: "https://fonts.google.com/" },
+  jose: { site: "https://github.com/panva/jose" },
+  bcryptjs: { site: "https://github.com/dcodeIO/bcrypt.js" },
+  chatbase: { site: "https://www.chatbase.co/" },
+  lucide: { logo: "/tech/lucide.svg", site: "https://lucide.dev/" },
+  leaflet: { logo: "/tech/leaflet.svg", site: "https://leafletjs.com/" },
+  "font awesome": { logo: "/tech/fontawesome.svg", site: "https://fontawesome.com/" },
+  fontawesome: { logo: "/tech/fontawesome.svg", site: "https://fontawesome.com/" },
+  "framer motion": { logo: "/tech/framermotion.svg", site: "https://www.framer.com/motion/" },
+  framer: { logo: "/tech/framermotion.svg", site: "https://www.framer.com/motion/" },
+  zod: { logo: "/tech/zod.svg", site: "https://zod.dev/" },
 };
 
 /** Backwards-compatible logo lookup for places that only need the image. */
 export const TECH_LOGOS: Record<string, string> = Object.fromEntries(
-  Object.entries(TECH).map(([key, entry]) => [key, entry.logo]),
+  Object.entries(TECH)
+    .filter(([, entry]) => Boolean(entry.logo))
+    .map(([key, entry]) => [key, entry.logo as string]),
 );

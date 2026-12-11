@@ -43,7 +43,7 @@ export const projects: PortfolioProject[] = [
     previewTitle: "Savor the pinnacle of culinary excellence.",
     previewSubtitle: "FINE DINING · SOHAG",
     previewCards: ["Browse the menu", "Order on WhatsApp", "Book a table"],
-    stack: ["HTML", "CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript", "Font Awesome", "Google Fonts"],
     role: "Built the site end to end: the layout, the menu with its filters and search, the cart and its WhatsApp handoff, the dish pages and the reservation form.",
     challenge: "A restaurant site is used on a phone with one hand: find a dish quickly, see what it costs, and get to an order or a booking without making an account.",
     solution: "Pages that share one data file, so dishes, prices and opening hours live in a single place, a cart that carries the order straight into WhatsApp, and a reservation form that checks the date, the time slot and the phone number before it confirms.",
@@ -56,7 +56,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     slug: "souqna",
-    stack: ["Next.js", "React", "Tailwind CSS", "Prisma", "PostgreSQL"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Lucide", "Framer Motion", "Zod", "jose", "bcryptjs"],
     title: "Souqna · سوقنا",
     category: "Marketplace · Full-stack",
     description: "A multi-vendor Arabic marketplace with a storefront, a seller dashboard, a courier side and an admin view of orders and payouts. Shoppers browse by category or search, add to a cart and check out with cash on delivery, and every seller manages their own products and orders. Built with: Next.js, React, Tailwind CSS, Prisma and PostgreSQL.",
@@ -93,7 +93,7 @@ export const projects: PortfolioProject[] = [
     previewSubtitle: "EARTH ANALOG EXPLORER",
     previewCards: ["Atacama Desert", "Haughton Crater", "Volcanic Terrain"],
     role: "Web design lead for the Sohag team, working on the site structure, layout, and integration of the team’s content and visual assets.",
-    stack: ["HTML", "CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript", "Leaflet", "Lucide", "Google Fonts"],
     challenge: "Presenting Earth-analogue environments in a clear, engaging way that connects exploration on Earth with preparation for future lunar and Martian research.",
     solution: "Created an interactive exploration experience around locations such as the Atacama Desert and Haughton Crater, making the research concept easier to navigate and understand.",
     features: [
@@ -115,7 +115,7 @@ export const projects: PortfolioProject[] = [
     previewTitle: "Learn by building.",
     previewSubtitle: "AI-POWERED LEARNING GUIDE",
     previewCards: ["Assess your skills", "Explore lessons", "Track progress"],
-    stack: ["HTML", "CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript", "Font Awesome"],
     challenge: "Help learners identify a starting point and keep learning resources, project practice, and progress in one guided flow.",
     solution: "The guide combines a skills self-assessment, coding lessons across HTML, CSS, JavaScript, and Python, level-based project ideas, progress tracking, and learning resources.",
     role: "Built the guide and its flow: the self-assessment, the lesson pages, and the progress tracking.",
@@ -127,7 +127,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     slug: "clone-ur-self",
-    stack: ["HTML", "CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript", "Font Awesome", "Chatbase"],
     title: "Clone Ur Self",
     category: "AI Concept · Personalization",
     description: "A bilingual Arabic and English site that builds a digital version of you from your personality type, goals, decision style and current challenges, then suggests where to start.",
@@ -150,7 +150,7 @@ export const projects: PortfolioProject[] = [
   },
   {
     slug: "lodgy-shenoda",
-    stack: ["HTML", "CSS", "JavaScript"],
+    stack: ["HTML", "CSS", "JavaScript", "Font Awesome", "Google Fonts"],
     title: "Lodgy Shenoda",
     category: "Creative Portfolio · Graphic Design",
     description: "A portfolio for a graphic designer and medical student: an editorial introduction, a gallery of identity and campaign work, services, and contact details.",

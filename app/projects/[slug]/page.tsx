@@ -207,7 +207,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
                   {logo
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={logo} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-contain" />
-                    : <Code2 size={26} className="text-purple-200/60" aria-hidden="true" />}
+                    : <span aria-hidden="true" className="grid h-full w-full place-items-center rounded-xl border border-white/[0.12] bg-white/[0.045] text-sm font-semibold text-purple-200/75 sm:text-base">{item.charAt(0)}</span>}
                 </span>
                 <span className="mt-3 text-xs leading-snug text-white/65 transition-[color,font-weight] duration-150 ease-out group-hover:font-bold group-hover:text-white">{item}</span>
               </>
@@ -215,8 +215,8 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
             return (
               <li key={item}>
                 {entry
-                  ? <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={`${item} (opens in a new tab)`} className="group flex w-[5.5rem] flex-col items-center rounded-2xl p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-200/60 sm:w-24">{body}</a>
-                  : <span className="flex w-[5.5rem] flex-col items-center p-2 text-center sm:w-24">{body}</span>}
+                  ? <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={`${item} (opens in a new tab)`} className="group flex w-[5.5rem] flex-col items-center rounded-2xl p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-200/60 sm:w-28">{body}</a>
+                  : <span className="flex w-[5.5rem] flex-col items-center p-2 text-center sm:w-28">{body}</span>}
               </li>
             );
           })}</ul>
