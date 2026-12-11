@@ -191,7 +191,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[190px] sm:w-[230px] lg:w-[250px]"
+                  className="absolute left-1/2 top-1/2 w-[180px] sm:w-[210px] lg:w-[220px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 68%)) scale(${scale})`,
                     opacity,
