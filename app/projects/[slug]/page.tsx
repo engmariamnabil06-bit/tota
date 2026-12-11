@@ -129,7 +129,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
                   rel="noopener noreferrer"
                   className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto flex w-fit translate-y-2 items-center gap-2 rounded-full bg-purple-200/95 px-4 py-2.5 text-xs font-semibold text-[#17111f] opacity-0 shadow-[0_12px_38px_rgba(167,139,250,.3)] backdrop-blur transition duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 sm:bottom-6 sm:px-5 sm:py-3 sm:text-sm"
                 >
-                  Visit Project <ArrowUpRight size={15} />
+                  Visit live site <ArrowUpRight size={15} />
                 </a>
               )}
               {project.href && (

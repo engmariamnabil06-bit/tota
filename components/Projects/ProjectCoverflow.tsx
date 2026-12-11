@@ -178,7 +178,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                         : "opacity-0"
                     }`}
                   >
-                    View Project <ArrowUpRight size={13} />
+                    Visit Project <ArrowUpRight size={13} />
                   </span>
                 </>
               );
@@ -198,8 +198,8 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                 >
                   {isActive ? (
                     <Link
-                      href={`/projects/${project.slug}/explorer`}
-                      aria-label={`Open the ${project.title} project page`}
+                      href={`/projects/${project.slug}`}
+                      aria-label={`Open the ${project.title} case study`}
                       className="group flex flex-col items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-200"
                     >
                       {face}
