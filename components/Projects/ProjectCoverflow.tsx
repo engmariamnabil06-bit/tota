@@ -169,9 +169,9 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                       <span
                         data-visit-overlay=""
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[31%] items-center justify-center bg-[#7C3AED] opacity-100 transition duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[31%] items-center justify-center bg-[#7C3AED] opacity-100 transition-opacity duration-300 ease-out motion-reduce:transition-none sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                       >
-                        <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-white sm:text-[11px] lg:text-xs">
+                        <span className="translate-y-0 text-[10px] font-bold uppercase tracking-[0.1em] text-white opacity-100 transition duration-300 ease-out motion-reduce:transition-none sm:translate-y-2 sm:opacity-0 sm:delay-75 sm:text-[11px] sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100 lg:text-xs">
                           Visit Project
                         </span>
                       </span>
