@@ -43,7 +43,7 @@ type CircleCfg = { mark?: boolean; src?: string; position?: string; zoom?: numbe
  */
 const CIRCLE: Record<string, CircleCfg> = {
   astroquest: { src: "/projects/astroquest-circle.png" },
-  "ai-learning-guide": { src: "/projects/ai-learning-guide-mark.svg", mark: true },
+  "ai-learning-guide": { src: "/projects/ai-learning-guide-circle.svg", mark: true },
   "clone-ur-self": { src: "/projects/clone-ur-self-mark.svg", mark: true },
   "lodgy-shenoda": { src: "/projects/lodgy-shenoda-circle.png" },
   souqna: { src: "/projects/souqna-circle.svg", mark: true },
