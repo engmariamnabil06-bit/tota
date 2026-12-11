@@ -22,18 +22,23 @@ export default function Navbar() {
 
   useEffect(() => {
     let frame = 0;
+    // Resolved once: querying every section on every scroll frame is what made
+    // the progress bar stutter on a phone.
+    const sections = links
+      .map((link) => ({ href: link.href, node: document.querySelector<HTMLElement>(link.href) }))
+      .filter((entry): entry is { href: string; node: HTMLElement } => Boolean(entry.node));
     const update = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
         const root = document.documentElement;
         const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
-        setProgress(Math.min(100, (window.scrollY / maxScroll) * 100));
+        const nextProgress = Math.min(100, (window.scrollY / maxScroll) * 100);
+        setProgress((value) => (Math.abs(value - nextProgress) < 0.5 ? value : nextProgress));
 
         let current = "#home";
-        for (const link of links) {
-          const section = document.querySelector<HTMLElement>(link.href);
-          if (section && section.getBoundingClientRect().top <= 150) current = link.href;
+        for (const section of sections) {
+          if (section.node.getBoundingClientRect().top <= 150) current = section.href;
         }
         setActive(current);
       });

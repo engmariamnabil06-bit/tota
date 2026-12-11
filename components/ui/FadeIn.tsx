@@ -35,32 +35,20 @@ export default function FadeIn({ children }: FadeInProps) {
 
     observer.observe(node);
 
-    // Safety net: a section that is already on screen never stays hidden, even if
-    // the observer misses it (very tall sections, restored scroll positions).
-    let frame = 0;
-    const check = () => {
-      frame = 0;
+    // Safety net for a section that is already on screen (very tall sections,
+    // a restored scroll position). One deferred check, no scroll listeners:
+    // every section running its own scroll handler is what made phones stutter.
+    const initial = window.setTimeout(() => {
       const rect = node.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
         setVisible(true);
-        window.removeEventListener("scroll", onScroll);
-        window.removeEventListener("resize", onScroll);
         observer.disconnect();
       }
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(check);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    const initial = window.setTimeout(check, 200);
+    }, 220);
 
     return () => {
       observer.disconnect();
       window.clearTimeout(initial);
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
     };
   }, []);
 

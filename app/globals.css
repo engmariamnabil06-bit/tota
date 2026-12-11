@@ -923,11 +923,12 @@ main > .fade-in-section:nth-of-type(odd) > section {
   position: fixed;
   inset: 0;
   z-index: 95;
-  display: grid;
+  display: none;
   place-items: center;
   background: radial-gradient(ellipse 62% 52% at 50% 46%, #150d22 0%, #0b0713 46%, #08070d 78%);
   transition: opacity .28s ease, transform .28s ease, visibility .28s ease;
 }
+html.intro-play .intro-veil { display: grid; }
 .intro-veil.is-leaving {
   opacity: 0;
   transform: scale(1.04);
@@ -1139,3 +1140,21 @@ section { scroll-margin-top: 88px; }
   background-size: 180px 180px;
 }
 @media (prefers-reduced-motion: reduce) { .page-grain, .page-bloom { display: none; } }
+
+
+/* ---- Phones: same look, much less work per scroll frame ---- */
+@media (max-width: 767px) {
+  .hero-glow { filter: blur(48px); }
+  .hero-scene__halo { filter: blur(14px); }
+  .preview-glass,
+  .project-visual__symbol,
+  .project-featured-tag,
+  .project-browser-mock__art-core,
+  .project-visual--with-image .project-visual__stamp { backdrop-filter: none; }
+  .intro-veil__name { animation-name: intro-name-lite; }
+}
+
+@keyframes intro-name-lite {
+  from { opacity: .12; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}

@@ -10,16 +10,24 @@ export default function BackToTop() {
 
   useEffect(() => {
 
-    const handleScroll = () => {
+    let frame = 0;
 
+    const update = () => {
+      frame = 0;
       setShow(window.scrollY > 500);
-
     };
 
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
 
-    return () =>
+    update();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", handleScroll);
+    };
 
   }, []);
 
