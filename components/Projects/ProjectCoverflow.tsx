@@ -156,13 +156,26 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
 
               const face = (
                 <>
-                  <CircleArt
-                    project={project}
-                    src={imagePaths[project.slug] ?? `/projects/${project.slug}.webp`}
-                    isActive={isActive}
-                    glow={glow}
-                    accent={accent}
-                  />
+                  <span className="relative inline-flex">
+                    <CircleArt
+                      project={project}
+                      src={imagePaths[project.slug] ?? `/projects/${project.slug}.webp`}
+                      isActive={isActive}
+                      glow={glow}
+                      accent={accent}
+                    />
+                    <span
+                      data-visit-overlay=""
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 hidden place-items-center rounded-full bg-[#08070d]/72 opacity-0 backdrop-blur-[2px] transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:grid ${
+                        isActive ? "" : "group-hover:opacity-0"
+                      }`}
+                    >
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-200 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#17111f] shadow-[0_8px_24px_rgba(167,139,250,.35)]">
+                        Visit <ArrowUpRight size={11} />
+                      </span>
+                    </span>
+                  </span>
 
                   <span className={`mt-5 block text-center text-sm font-medium tracking-[-0.01em] transition sm:text-base ${isActive ? "text-white" : "invisible"}`}>
                     {project.title}
@@ -172,10 +185,8 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                   </span>
 
                   <span
-                    className={`${isActive ? "pointer-events-auto" : "pointer-events-none"} absolute left-1/2 top-full mt-3 inline-flex min-h-9 -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-purple-200 px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#17111f] transition duration-300 sm:min-h-10 sm:text-xs ${
-                      isActive
-                        ? "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
-                        : "opacity-0"
+                    className={`${isActive ? "pointer-events-auto" : "pointer-events-none"} absolute left-1/2 top-full mt-3 inline-flex min-h-9 -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-purple-200 px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#17111f] transition duration-300 sm:hidden ${
+                      isActive ? "opacity-100" : "opacity-0"
                     }`}
                   >
                     Visit Project <ArrowUpRight size={13} />
