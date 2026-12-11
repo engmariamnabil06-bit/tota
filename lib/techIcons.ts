@@ -1,30 +1,38 @@
 /**
- * Full-colour brand logo for each technology named in a project's stack.
- * Files live in public/tech and come from the Devicon set (brand colours as
- * published). Next.js and Prisma are near-black brands, so they use the
- * white version of their own mark to stay readable on the dark cards.
+ * Full-colour brand logo and official site for each technology named in a
+ * project's stack. Logo files live in public/tech and come from the Devicon
+ * set (brand colours as published). Next.js and Prisma are near-black brands,
+ * so they use the official white version of their own mark to stay readable on
+ * the dark cards.
  */
-export const TECH_LOGOS: Record<string, string> = {
-  html: "/tech/html5.svg",
-  html5: "/tech/html5.svg",
-  css: "/tech/css3.svg",
-  css3: "/tech/css3.svg",
-  javascript: "/tech/javascript.svg",
-  typescript: "/tech/typescript.svg",
-  react: "/tech/react.svg",
-  "next.js": "/tech/nextjs.svg",
-  nextjs: "/tech/nextjs.svg",
-  "tailwind css": "/tech/tailwindcss.svg",
-  tailwindcss: "/tech/tailwindcss.svg",
-  prisma: "/tech/prisma.svg",
-  postgresql: "/tech/postgresql.svg",
-  postgres: "/tech/postgresql.svg",
-  python: "/tech/python.svg",
-  "node.js": "/tech/nodejs.svg",
-  nodejs: "/tech/nodejs.svg",
-  "express.js": "/tech/express.svg",
-  express: "/tech/express.svg",
-  supabase: "/tech/supabase.svg",
-  git: "/tech/git.svg",
-  figma: "/tech/figma.svg",
+export type TechEntry = { logo: string; site: string };
+
+export const TECH: Record<string, TechEntry> = {
+  html: { logo: "/tech/html5.svg", site: "https://html.spec.whatwg.org/" },
+  html5: { logo: "/tech/html5.svg", site: "https://html.spec.whatwg.org/" },
+  css: { logo: "/tech/css3.svg", site: "https://www.w3.org/Style/CSS/" },
+  css3: { logo: "/tech/css3.svg", site: "https://www.w3.org/Style/CSS/" },
+  javascript: { logo: "/tech/javascript.svg", site: "https://tc39.es/ecma262/" },
+  typescript: { logo: "/tech/typescript.svg", site: "https://www.typescriptlang.org/" },
+  react: { logo: "/tech/react.svg", site: "https://react.dev/" },
+  "next.js": { logo: "/tech/nextjs.svg", site: "https://nextjs.org/" },
+  nextjs: { logo: "/tech/nextjs.svg", site: "https://nextjs.org/" },
+  "tailwind css": { logo: "/tech/tailwindcss.svg", site: "https://tailwindcss.com/" },
+  tailwindcss: { logo: "/tech/tailwindcss.svg", site: "https://tailwindcss.com/" },
+  prisma: { logo: "/tech/prisma.svg", site: "https://www.prisma.io/" },
+  postgresql: { logo: "/tech/postgresql.svg", site: "https://www.postgresql.org/" },
+  postgres: { logo: "/tech/postgresql.svg", site: "https://www.postgresql.org/" },
+  python: { logo: "/tech/python.svg", site: "https://www.python.org/" },
+  "node.js": { logo: "/tech/nodejs.svg", site: "https://nodejs.org/" },
+  nodejs: { logo: "/tech/nodejs.svg", site: "https://nodejs.org/" },
+  "express.js": { logo: "/tech/express.svg", site: "https://expressjs.com/" },
+  express: { logo: "/tech/express.svg", site: "https://expressjs.com/" },
+  supabase: { logo: "/tech/supabase.svg", site: "https://supabase.com/" },
+  git: { logo: "/tech/git.svg", site: "https://git-scm.com/" },
+  figma: { logo: "/tech/figma.svg", site: "https://www.figma.com/" },
 };
+
+/** Backwards-compatible logo lookup for places that only need the image. */
+export const TECH_LOGOS: Record<string, string> = Object.fromEntries(
+  Object.entries(TECH).map(([key, entry]) => [key, entry.logo]),
+);

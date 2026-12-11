@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { findProjectImage } from "@/lib/projectAssets";
-import { TECH_LOGOS } from "@/lib/techIcons";
+import { TECH } from "@/lib/techIcons";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -198,17 +198,25 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         {project.stack && project.stack.length > 0 && <section className="mt-5 rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-5 sm:rounded-[1.8rem] sm:p-7">
           <div className="flex items-center gap-2 text-purple-200/80"><Layers3 size={17} /><span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Tools & technologies</span></div>
           <h2 className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">Technology stack</h2>
-          <ul className="mt-7 flex flex-wrap gap-x-3 gap-y-7 sm:mt-8 sm:gap-x-12 sm:gap-y-8">{project.stack.map((item) => {
-            const logo = TECH_LOGOS[item.toLowerCase()];
-            return (
-              <li key={item} className="flex w-20 flex-col items-center text-center">
+          <ul className="mt-7 flex flex-wrap gap-x-1 gap-y-5 sm:mt-8 sm:gap-x-8 sm:gap-y-6">{project.stack.map((item) => {
+            const entry = TECH[item.toLowerCase()];
+            const logo = entry?.logo;
+            const body = (
+              <>
                 <span className="grid h-12 w-12 place-items-center sm:h-14 sm:w-14">
                   {logo
                     // eslint-disable-next-line @next/next/no-img-element
                     ? <img src={logo} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-contain" />
                     : <Code2 size={26} className="text-purple-200/60" aria-hidden="true" />}
                 </span>
-                <span className="mt-3 text-xs leading-snug text-white/70">{item}</span>
+                <span className="mt-3 text-xs leading-snug text-white/65 transition-[color,font-weight] duration-150 ease-out group-hover:font-bold group-hover:text-white">{item}</span>
+              </>
+            );
+            return (
+              <li key={item}>
+                {entry
+                  ? <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={`${item} (opens in a new tab)`} className="group flex w-[5.5rem] flex-col items-center rounded-2xl p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-200/60 sm:w-24">{body}</a>
+                  : <span className="flex w-[5.5rem] flex-col items-center p-2 text-center sm:w-24">{body}</span>}
               </li>
             );
           })}</ul>
