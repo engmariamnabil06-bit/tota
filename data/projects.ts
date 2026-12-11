@@ -7,6 +7,8 @@ export type PortfolioProject = {
   href?: string;
   /** Put a screenshot at public/projects/<slug>.<webp|png|jpg|jpeg|avif>. Override only when needed. */
   image?: string;
+  /** Optional wordmark shown above the case-study title, where there is room to read it. */
+  wordmark?: string;
   accent: "space" | "learning" | "mind" | "creative";
   label: string;
   previewTitle: string;
@@ -37,6 +39,7 @@ export const projects: PortfolioProject[] = [
     summary: "A full-stack Arabic marketplace with a storefront, seller and courier flows.",
     href: "https://souqna-matgark.vercel.app/",
     github: "https://github.com/engmariamnabil06-bit/souqna",
+    wordmark: "/projects/souqna-wordmark.svg",
     accent: "space",
     label: "Featured · Full-stack build",
     previewTitle: "Everything you want, in one souq.",

@@ -57,6 +57,16 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
 
         <header className="relative grid gap-8 pb-10 pt-12 sm:gap-10 sm:pb-14 sm:pt-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(250px,.75fr)] lg:items-end lg:gap-14 lg:pt-20">
           <div className="min-w-0">
+            {project.wordmark && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={project.wordmark}
+                alt={`${project.title} logo`}
+                width={130}
+                height={44}
+                className="mb-6 h-7 w-auto opacity-90 sm:mb-7 sm:h-8"
+              />
+            )}
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-purple-200/70 sm:text-xs">
               <span className="inline-flex items-center gap-2 rounded-full border border-purple-200/15 bg-purple-200/[0.055] px-3 py-2"><Sparkles size={12} /> Project case study</span>
               <span className="text-white/25">/</span>
@@ -98,8 +108,20 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] text-white/50"><span className="h-1.5 w-1.5 rounded-full bg-purple-300" /> Preview</span>
           </div>
           {image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={image} alt={`${project.title} project screenshot`} className="mx-auto max-h-[720px] w-full rounded-[1.15rem] bg-[#0b0910] object-contain sm:rounded-[1.4rem]" />
+            <div className="group relative mx-auto w-full">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image} alt={`${project.title} project screenshot`} className="mx-auto max-h-[720px] w-full rounded-[1.15rem] bg-[#0b0910] object-contain sm:rounded-[1.4rem]" />
+              {project.href && (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto flex w-fit translate-y-2 items-center gap-2 rounded-full bg-purple-200/95 px-4 py-2.5 text-xs font-semibold text-[#17111f] opacity-0 shadow-[0_12px_38px_rgba(167,139,250,.3)] backdrop-blur transition duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 sm:bottom-6 sm:px-5 sm:py-3 sm:text-sm"
+                >
+                  Visit Project <ArrowUpRight size={15} />
+                </a>
+              )}
+            </div>
           ) : (
             <div className="relative grid min-h-[260px] overflow-hidden rounded-[1.15rem] border border-dashed border-purple-200/15 bg-[radial-gradient(ellipse_at_50%_45%,rgba(139,92,246,.16),transparent_52%),linear-gradient(135deg,#100c18,#0c0a11)] px-5 py-12 text-center sm:min-h-[390px] sm:rounded-[1.4rem]">
               <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-52 w-52 -translate-x-1/2 -translate-y-1/2 rounded-full border border-purple-200/10 sm:h-72 sm:w-72" />
