@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#424750"/><stop offset=".35" stop-color="#050608"/><stop offset=".72" stop-color="#242a35"/><stop offset="1" stop-color="#030406"/></linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#7eb4ff"/><stop offset=".28" stop-color="#256be8"/><stop offset=".66" stop-color="#0b3caa"/><stop offset="1" stop-color="#071d54"/></linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter>
-  </defs>
-  <circle cx="32" cy="32" r="30.5" fill="#020305" stroke="#11151c" stroke-width="2"/>
-  <circle cx="32" cy="32" r="27.5" fill="url(#rim)" stroke="#30343d" stroke-width="1.2"/>
-  <circle cx="32" cy="32" r="24.3" fill="#05070b" stroke="#101a2a" stroke-width=".8"/>
-  <path d="M11.5 19H25l7 10.4L39 19h13.5v4.5H48V40h5v5H37v-5h4.7V27.4L32 41.2 22.3 27.4V40H27v5H11v-5h5V23.5h-4.5Z" fill="#001744" opacity=".8" filter="url(#shadow)" transform="translate(0 1.5)"/>
-  <path d="M11.5 19H25l7 10.4L39 19h13.5v4.5H48V40h5v5H37v-5h4.7V27.4L32 41.2 22.3 27.4V40H27v5H11v-5h5V23.5h-4.5Z" fill="url(#blue)" stroke="#4389ff" stroke-width=".65" stroke-linejoin="round"/>
-  <path d="M14.5 20.5h10l7.5 11.3 7.4-11.3h10v1.7h-3.3v2.3L32 39.4 17.8 24.5v-2.3h-3.3Z" fill="#a8ceff" opacity=".72"/>
-  <circle cx="32" cy="32" r="30.5" fill="none" stroke="#7e9bc6" stroke-opacity=".2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Mariam Nabil">
+<rect width="64" height="64" rx="12" fill="#0B0912"/>
+<g transform="translate(-2.6,1.4) scale(0.92)"><path d="M7,20 C12,11 24,6.5 33,10 C37,11.5 40,14 41.5,17 C45.5,18.5 49.5,22 50.5,24.5 C50.8,26 49.4,26.6 48,26.2 C46.6,27.4 45.4,28.6 43.6,29.4 C40.5,30.6 36,30.8 32.5,31 C31,31 30,31.2 29,31.2 L24,31.8 C19.5,34 15,38 11.5,42.5 L5,51 L10,41 L2.5,47 L8.5,36.5 L1.5,41.5 L7.5,31.5 L1,35.5 C3.5,29 4.5,23.5 7,20 Z" fill="#F7F1FC"/><path d="M29,19.4 C31.4,18.2 34.2,18.8 35.3,20.5 C34.3,22.4 31.3,23 29.4,22 C28.4,21.4 28.4,20.2 29,19.4 Z" fill="#0B0912"/></g>
+<path d="M54.5,10 C55.76,22.0 56.18,22.6 61.5,25 C56.18,27.4 55.76,28.0 54.5,40 C53.24,28.0 52.82,27.4 47.5,25 C52.82,22.6 53.24,22.0 54.5,10 Z" fill="#C8A8E8"/>
 </svg>
