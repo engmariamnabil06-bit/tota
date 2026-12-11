@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { findProjectImage } from "@/lib/projectAssets";
-import { TECH_ICONS } from "@/lib/techIcons";
+import { TECH_LOGOS } from "@/lib/techIcons";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -198,16 +198,20 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         {project.stack && project.stack.length > 0 && <section className="mt-5 rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-5 sm:rounded-[1.8rem] sm:p-7">
           <div className="flex items-center gap-2 text-purple-200/80"><Layers3 size={17} /><span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Tools & technologies</span></div>
           <h2 className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">Technology stack</h2>
-          <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => {
-            const entry = TECH_ICONS[item.toLowerCase()];
-            const Logo = entry?.icon ?? Code2;
+          <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-7 sm:mt-8 sm:gap-x-12 sm:gap-y-8">{project.stack.map((item) => {
+            const logo = TECH_LOGOS[item.toLowerCase()];
             return (
-              <span key={item} className="inline-flex items-center gap-2 rounded-full border border-purple-200/15 bg-purple-200/[0.055] px-3.5 py-2 text-xs text-purple-50/85 transition hover:border-purple-200/35 hover:bg-purple-200/[0.09] sm:text-sm">
-                <Logo size={16} aria-hidden="true" className="shrink-0" style={entry ? { color: entry.color } : undefined} />
-                {item}
-              </span>
+              <li key={item} className="flex w-16 flex-col items-center text-center sm:w-20">
+                <span className="grid h-12 w-12 place-items-center sm:h-14 sm:w-14">
+                  {logo
+                    // eslint-disable-next-line @next/next/no-img-element
+                    ? <img src={logo} alt="" aria-hidden="true" loading="lazy" className="h-full w-full object-contain" />
+                    : <Code2 size={26} className="text-purple-200/60" aria-hidden="true" />}
+                </span>
+                <span className="mt-3 text-xs leading-snug text-white/70">{item}</span>
+              </li>
             );
-          })}</div>
+          })}</ul>
         </section>}
 
         <section className="mt-16 border-t border-white/[0.08] pt-8 sm:mt-20 sm:pt-10">

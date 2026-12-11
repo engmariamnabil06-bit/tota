@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { IconType } from "react-icons";
-import { TECH_ICONS } from "@/lib/techIcons";
+import { TECH_LOGOS } from "@/lib/techIcons";
 import { ArrowUpRight, Check, Code2, Layers3, Play } from "lucide-react";
 
 export type ExplorerProject = {
@@ -132,14 +132,16 @@ export default function ProjectExplorer({ project }: { project: ExplorerProject 
               <SectionLabel icon={Code2}>Technologies</SectionLabel>
               <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
                 {project.stack.map((name) => {
-                  const entry = TECH_ICONS[name.toLowerCase()];
-                  const Icon = entry?.icon ?? Code2;
+                  const logo = TECH_LOGOS[name.toLowerCase()];
                   return (
                     <div
                       key={name}
                       className="flex items-center gap-2.5 rounded-xl border border-white/[0.09] bg-white/[0.035] px-3 py-2.5 transition hover:-translate-y-0.5 hover:border-purple-200/30 hover:bg-purple-200/[0.06]"
                     >
-                      <Icon size={18} className="shrink-0" style={entry ? { color: entry.color } : undefined} aria-hidden="true" />
+                      {logo
+                        // eslint-disable-next-line @next/next/no-img-element
+                        ? <img src={logo} alt="" aria-hidden="true" loading="lazy" className="h-5 w-5 shrink-0 object-contain" />
+                        : <Code2 size={18} className="shrink-0 text-purple-200/60" aria-hidden="true" />}
                       <span className="text-sm font-medium text-white/80">{name}</span>
                     </div>
                   );
