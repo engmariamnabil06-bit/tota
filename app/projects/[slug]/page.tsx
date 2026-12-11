@@ -105,7 +105,18 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         <section aria-label="Project visual preview" className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-2 shadow-[0_28px_100px_rgba(0,0,0,.32)] sm:rounded-[2rem] sm:p-4 xl:-mx-16 2xl:-mx-24">
           <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
             <div><p className="text-[10px] font-semibold uppercase tracking-[0.19em] text-purple-200/70">The experience</p><p className="mt-1 text-xs text-white/40">A closer look at the project</p></div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] text-white/50"><span className="h-1.5 w-1.5 rounded-full bg-purple-300" /> Preview</span>
+            {project.href ? (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-purple-200/25 bg-purple-200/[0.08] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] text-purple-100/80 transition hover:border-purple-200/50 hover:text-white"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-purple-300" /> Open live site <ArrowUpRight size={11} />
+              </a>
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] text-white/50"><span className="h-1.5 w-1.5 rounded-full bg-purple-300" /> Preview</span>
+            )}
           </div>
           {image ? (
             <div className="group relative mx-auto w-full">
@@ -119,6 +130,16 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
                   className="pointer-events-none absolute inset-x-0 bottom-4 mx-auto flex w-fit translate-y-2 items-center gap-2 rounded-full bg-purple-200/95 px-4 py-2.5 text-xs font-semibold text-[#17111f] opacity-0 shadow-[0_12px_38px_rgba(167,139,250,.3)] backdrop-blur transition duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 sm:bottom-6 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   Visit Project <ArrowUpRight size={15} />
+                </a>
+              )}
+              {project.href && (
+                <a
+                  href={project.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex items-center justify-center gap-2 text-center text-xs font-medium text-purple-100/80 transition hover:text-white sm:hidden"
+                >
+                  The screenshot above is the desktop view, open the live site <ArrowUpRight size={13} />
                 </a>
               )}
             </div>
