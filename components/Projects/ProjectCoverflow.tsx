@@ -191,7 +191,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[240px] sm:w-[310px] lg:w-[400px]"
+                  className="absolute left-1/2 top-1/2 w-[200px] sm:w-[250px] lg:w-[300px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 68%)) scale(${scale})`,
                     opacity,
@@ -224,7 +224,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
             })}
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 right-0 hidden items-center justify-between sm:flex">
+          <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-30 hidden items-center justify-between sm:flex">
             <button
               type="button"
               onClick={() => step(-1)}
