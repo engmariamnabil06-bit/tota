@@ -102,7 +102,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
           </aside>
         </header>
 
-        <section aria-label="Project visual preview" className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-2 shadow-[0_28px_100px_rgba(0,0,0,.32)] sm:rounded-[2rem] sm:p-4">
+        <section aria-label="Project visual preview" className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-2 shadow-[0_28px_100px_rgba(0,0,0,.32)] sm:rounded-[2rem] sm:p-4 xl:-mx-16 2xl:-mx-24">
           <div className="flex flex-wrap items-center justify-between gap-3 px-3 pb-3 pt-2 sm:px-4 sm:pb-4">
             <div><p className="text-[10px] font-semibold uppercase tracking-[0.19em] text-purple-200/70">The experience</p><p className="mt-1 text-xs text-white/40">A closer look at the project</p></div>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-[10px] text-white/50"><span className="h-1.5 w-1.5 rounded-full bg-purple-300" /> Preview</span>
@@ -110,7 +110,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
           {image ? (
             <div className="group relative mx-auto w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image} alt={`${project.title} project screenshot`} className="mx-auto max-h-[720px] w-full rounded-[1.15rem] bg-[#0b0910] object-contain sm:rounded-[1.4rem]" />
+              <img src={image} alt={`${project.title} project screenshot`} className="mx-auto max-h-[720px] w-full rounded-[1.15rem] bg-[#0b0910] object-contain sm:rounded-[1.4rem] xl:max-h-[900px]" />
               {project.href && (
                 <a
                   href={project.href}

@@ -67,7 +67,7 @@ function CircleArt({
 
   return (
     <span
-      className={`relative grid h-[104px] w-[104px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[132px] sm:w-[132px] ${
+      className={`relative grid h-[104px] w-[104px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[132px] sm:w-[132px] lg:h-[168px] lg:w-[168px] ${
         isActive ? `border-purple-200/45 ${glow}` : "border-white/10"
       } ${accent}`}
     >
