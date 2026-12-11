@@ -22,7 +22,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${project.title} — Case Study`,
     description: project.description,
     ...(project.slug === "lodgy-shenoda"
-      ? { icons: { icon: [{ url: "/projects/lodgy-icon.png", type: "image/png", sizes: "512x512" }] } }
+      ? {
+          icons: {
+            icon: [
+              { url: "/projects/lodgy-icon.svg", type: "image/svg+xml" },
+              { url: "/projects/lodgy-icon-32.png", type: "image/png", sizes: "32x32" },
+              { url: "/projects/lodgy-icon-16.png", type: "image/png", sizes: "16x16" },
+              { url: "/projects/lodgy-icon-512.png", type: "image/png", sizes: "512x512" },
+            ],
+            apple: [{ url: "/projects/lodgy-icon-180.png", type: "image/png", sizes: "180x180" }],
+          },
+        }
       : {}),
     ...(process.env.NEXT_PUBLIC_SITE_URL
       ? { alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/projects/${project.slug}` } }
