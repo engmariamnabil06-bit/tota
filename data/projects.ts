@@ -31,6 +31,30 @@ export type PortfolioProject = {
  */
 export const projects: PortfolioProject[] = [
   {
+    slug: "luxresto",
+    title: "LuxResto",
+    category: "Restaurant website · Front-end",
+    description: "A restaurant website for a fine-dining concept in Sohag: a home page, a menu with search and filters, dish detail pages, a cart that hands the order to WhatsApp, and a table reservation form. Built with: HTML, CSS and JavaScript.",
+    summary: "A restaurant site with a searchable menu, cart and reservation flow.",
+    href: "https://luxresto.vercel.app/",
+    github: "https://github.com/engmariamnabil06-bit/resturant",
+    accent: "creative",
+    label: "Front-end build",
+    previewTitle: "Savor the pinnacle of culinary excellence.",
+    previewSubtitle: "FINE DINING · SOHAG",
+    previewCards: ["Browse the menu", "Order on WhatsApp", "Book a table"],
+    stack: ["HTML", "CSS", "JavaScript"],
+    role: "Built the site end to end: the layout, the menu with its filters and search, the cart and its WhatsApp handoff, the dish pages and the reservation form.",
+    challenge: "A restaurant site is used on a phone with one hand: find a dish quickly, see what it costs, and get to an order or a booking without making an account.",
+    solution: "Pages that share one data file, so dishes, prices and opening hours live in a single place, a cart that carries the order straight into WhatsApp, and a reservation form that checks the date, the time slot and the phone number before it confirms.",
+    features: [
+      "Menu with category filters, price sorting and search across dish names, categories and ingredients.",
+      "Every dish has its own page with its image, price, ingredients and related dishes.",
+      "A cart drawer with quantities, a running total and a WhatsApp order handoff.",
+      "Reservation form with opening hours turned into bookable time slots, date limits and phone validation.",
+    ],
+  },
+  {
     slug: "souqna",
     stack: ["Next.js", "React", "Tailwind CSS", "Prisma", "PostgreSQL"],
     title: "Souqna · سوقنا",

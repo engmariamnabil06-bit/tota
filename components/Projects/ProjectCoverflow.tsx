@@ -47,6 +47,7 @@ const CIRCLE: Record<string, CircleCfg> = {
   "clone-ur-self": { src: "/projects/clone-ur-self-mark.svg", mark: true },
   "lodgy-shenoda": { src: "/projects/lodgy-shenoda-circle.png" },
   souqna: { src: "/projects/souqna-circle.svg", mark: true },
+  luxresto: { src: "/projects/luxresto-circle.svg", mark: true },
 };
 
 function CircleArt({
