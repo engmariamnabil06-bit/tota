@@ -21,6 +21,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${project.title} — Case Study`,
     description: project.description,
+    ...(project.slug === "lodgy-shenoda"
+      ? { icons: { icon: [{ url: "/projects/lodgy-icon.png", type: "image/png", sizes: "512x512" }] } }
+      : {}),
     ...(process.env.NEXT_PUBLIC_SITE_URL
       ? { alternates: { canonical: `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/projects/${project.slug}` } }
       : {}),
