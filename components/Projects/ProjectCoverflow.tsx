@@ -157,13 +157,26 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
 
               const face = (
                 <>
-                  <CircleArt
-                    project={project}
-                    src={imagePaths[project.slug] ?? `/projects/${project.slug}.webp`}
-                    isActive={isActive}
-                    glow={glow}
-                    accent={accent}
-                  />
+                  <span className="relative inline-flex">
+                    <CircleArt
+                      project={project}
+                      src={imagePaths[project.slug] ?? `/projects/${project.slug}.webp`}
+                      isActive={isActive}
+                      glow={glow}
+                      accent={accent}
+                    />
+                    {isActive && (
+                      <span
+                        data-visit-overlay=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-[9%] hidden justify-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:flex"
+                      >
+                        <span className="inline-flex items-center gap-1 rounded-full bg-purple-200 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#17111f] shadow-[0_6px_18px_rgba(167,139,250,.4)]">
+                          Visit <ArrowUpRight size={9} />
+                        </span>
+                      </span>
+                    )}
+                  </span>
 
                   <span className={`mt-5 block text-center text-sm font-medium tracking-[-0.01em] transition sm:text-base ${isActive ? "text-white" : "invisible"}`}>
                     {project.title}
