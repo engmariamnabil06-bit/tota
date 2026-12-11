@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Check, Code2, ExternalLink,
+  ArrowLeft, ArrowRight, ArrowUpRight, Code2, ExternalLink,
   Layers3, Lightbulb, Sparkles, Target,
 } from "lucide-react";
 import { projects } from "@/data/projects";
 import { findProjectImage } from "@/lib/projectAssets";
+import { TECH_ICONS } from "@/lib/techIcons";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -184,7 +185,16 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         {project.stack && project.stack.length > 0 && <section className="mt-5 rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-5 sm:rounded-[1.8rem] sm:p-7">
           <div className="flex items-center gap-2 text-purple-200/80"><Layers3 size={17} /><span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Tools & technologies</span></div>
           <h2 className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">Technology stack</h2>
-          <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => <span key={item} className="inline-flex items-center gap-2 rounded-full border border-purple-200/15 bg-purple-200/[0.055] px-3.5 py-2 text-xs text-purple-50/85 sm:text-sm"><Check size={13} className="text-purple-200/80" />{item}</span>)}</div>
+          <div className="mt-5 flex flex-wrap gap-2">{project.stack.map((item) => {
+            const entry = TECH_ICONS[item.toLowerCase()];
+            const Logo = entry?.icon ?? Code2;
+            return (
+              <span key={item} className="inline-flex items-center gap-2 rounded-full border border-purple-200/15 bg-purple-200/[0.055] px-3.5 py-2 text-xs text-purple-50/85 transition hover:border-purple-200/35 hover:bg-purple-200/[0.09] sm:text-sm">
+                <Logo size={16} aria-hidden="true" className="shrink-0" style={entry ? { color: entry.color } : undefined} />
+                {item}
+              </span>
+            );
+          })}</div>
         </section>}
 
         <section className="mt-16 border-t border-white/[0.08] pt-8 sm:mt-20 sm:pt-10">
