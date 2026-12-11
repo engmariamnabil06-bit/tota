@@ -198,10 +198,10 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
         {project.stack && project.stack.length > 0 && <section className="mt-5 rounded-[1.6rem] border border-white/10 bg-white/[0.025] p-5 sm:rounded-[1.8rem] sm:p-7">
           <div className="flex items-center gap-2 text-purple-200/80"><Layers3 size={17} /><span className="text-[10px] font-semibold uppercase tracking-[0.18em]">Tools & technologies</span></div>
           <h2 className="mt-4 text-xl font-medium tracking-tight sm:text-2xl">Technology stack</h2>
-          <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-7 sm:mt-8 sm:gap-x-12 sm:gap-y-8">{project.stack.map((item) => {
+          <ul className="mt-7 flex flex-wrap gap-x-3 gap-y-7 sm:mt-8 sm:gap-x-12 sm:gap-y-8">{project.stack.map((item) => {
             const logo = TECH_LOGOS[item.toLowerCase()];
             return (
-              <li key={item} className="flex w-16 flex-col items-center text-center sm:w-20">
+              <li key={item} className="flex w-20 flex-col items-center text-center">
                 <span className="grid h-12 w-12 place-items-center sm:h-14 sm:w-14">
                   {logo
                     // eslint-disable-next-line @next/next/no-img-element
