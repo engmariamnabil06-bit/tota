@@ -150,8 +150,8 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               if (offset < -half) offset += projects.length;
               const distance = Math.abs(offset);
               const isActive = offset === 0;
-              const scale = [1, 0.52, 0.4, 0.3][Math.min(distance, 3)];
-              const opacity = [1, 0.75, 0.5, 0.3][Math.min(distance, 3)];
+              const scale = [1, 0.52, 0.38, 0.26][Math.min(distance, 3)];
+              const opacity = [1, 0.72, 0.42, 0][Math.min(distance, 3)];
               const accent = ACCENTS[project.accent] ?? ACCENTS.space;
               const glow = GLOWS[project.accent] ?? GLOWS.space;
 
@@ -193,10 +193,10 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                   key={project.slug}
                   className="absolute left-1/2 top-1/2 w-[190px] sm:w-[230px] lg:w-[250px]"
                   style={{
-                    transform: `translate(-50%, -50%) translateX(calc(${offset} * 86%)) scale(${scale})`,
+                    transform: `translate(-50%, -50%) translateX(calc(${offset} * 88%)) scale(${scale})`,
                     opacity,
                     zIndex: 20 - distance,
-                    pointerEvents: distance > 2 ? "none" : "auto",
+                    pointerEvents: distance > 1 ? "none" : "auto",
                     transition: "transform .55s cubic-bezier(.16,1,.3,1), opacity .45s ease",
                   }}
                   aria-hidden={distance > 2}
