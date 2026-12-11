@@ -68,7 +68,7 @@ function CircleArt({
 
   return (
     <span
-      className={`relative grid h-[104px] w-[104px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[132px] sm:w-[132px] lg:h-[168px] lg:w-[168px] ${
+      className={`relative grid h-[124px] w-[124px] place-items-center overflow-hidden rounded-full border bg-gradient-to-br transition duration-500 sm:h-[164px] sm:w-[164px] lg:h-[208px] lg:w-[208px] ${
         isActive ? `border-purple-200/45 ${glow}` : "border-white/10"
       } ${accent}`}
     >
@@ -157,7 +157,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
 
               const face = (
                 <>
-                  <span className="relative inline-flex">
+                  <span className="relative inline-flex overflow-hidden rounded-full">
                     <CircleArt
                       project={project}
                       src={imagePaths[project.slug] ?? `/projects/${project.slug}.webp`}
@@ -169,10 +169,10 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                       <span
                         data-visit-overlay=""
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-[9%] hidden justify-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:flex"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[31%] items-center justify-center bg-[#7C3AED] opacity-100 transition duration-300 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
                       >
-                        <span className="inline-flex items-center gap-1 rounded-full bg-purple-200 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-[#17111f] shadow-[0_6px_18px_rgba(167,139,250,.4)]">
-                          Visit <ArrowUpRight size={9} />
+                        <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-white sm:text-[11px] lg:text-xs">
+                          Visit Project
                         </span>
                       </span>
                     )}
@@ -185,22 +185,13 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                     {project.category}
                   </span>
 
-                  <span
-                    className={`${isActive ? "pointer-events-auto" : "pointer-events-none"} absolute left-1/2 top-full mt-3 inline-flex min-h-9 -translate-x-1/2 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-purple-200 px-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#17111f] transition duration-300 sm:min-h-10 sm:text-xs ${
-                      isActive
-                        ? "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
-                        : "opacity-0"
-                    }`}
-                  >
-                    Visit Project <ArrowUpRight size={13} />
-                  </span>
                 </>
               );
 
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[210px] sm:w-[260px]"
+                  className="absolute left-1/2 top-1/2 w-[236px] sm:w-[300px] lg:w-[352px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 68%)) scale(${scale})`,
                     opacity,
