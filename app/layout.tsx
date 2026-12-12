@@ -52,9 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: "(function(){var d=document.documentElement;d.classList.add('reveal-ready');try{if(sessionStorage.getItem('portfolio-intro-seen')==='1')return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('portfolio-intro-seen','1');d.classList.add('intro-play');setTimeout(function(){d.classList.remove('intro-play')},4000)}catch(e){}})();" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
+        <IntroVeil />
         <CustomCursor />
         {children}
-        <IntroVeil />
         <GoogleAnalytics />
       </body>
     </html>
