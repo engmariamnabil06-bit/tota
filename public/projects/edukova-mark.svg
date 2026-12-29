@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Edukova">
+<defs>
+<radialGradient id="edu-glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#0a0714" stop-opacity="0.55"/>
+<stop offset="0.72" stop-color="#0a0714" stop-opacity="0.30"/>
+<stop offset="1" stop-color="#0a0714" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="edu-sphere" cx="214" cy="192" r="205" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#FFFFFF"/>
+<stop offset="0.08" stop-color="#E9DAFF"/>
+<stop offset="0.30" stop-color="#B98FFA"/>
+<stop offset="0.60" stop-color="#9260EC"/>
+<stop offset="0.85" stop-color="#6B3CC4"/>
+<stop offset="1" stop-color="#4A2A8C"/>
+</radialGradient>
+<linearGradient id="edu-ring" x1="68" y1="252" x2="448" y2="252" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#F0459B"/>
+<stop offset="0.45" stop-color="#9B5CF6"/>
+<stop offset="1" stop-color="#35D2F2"/>
+</linearGradient>
+<linearGradient id="edu-rim" x1="196" y1="196" x2="360" y2="368" gradientUnits="userSpaceOnUse">
+<stop offset="0" stop-color="#A6F1FF" stop-opacity="0"/>
+<stop offset="0.55" stop-color="#9FEBFF" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#BFF6FF" stop-opacity="0.75"/>
+</linearGradient>
+<clipPath id="edu-clip"><circle cx="258" cy="252" r="126"/></clipPath>
+</defs>
+<circle cx="50" cy="50" r="50" fill="url(#edu-glow)"/>
+<g transform="translate(-10.8 -9.4) scale(0.2356)">
+<g transform="rotate(18 258 252)"><ellipse cx="258" cy="252" rx="182" ry="54" fill="none" stroke="url(#edu-ring)" stroke-width="16"/></g>
+<circle cx="258" cy="252" r="126" fill="url(#edu-sphere)"/>
+<g clip-path="url(#edu-clip)"><circle cx="258" cy="252" r="126" fill="none" stroke="url(#edu-rim)" stroke-width="14"/></g>
+<g transform="rotate(18 258 252)"><path d="M440 252A182 54 0 0 1 76 252" fill="none" stroke="url(#edu-ring)" stroke-width="16"/></g>
+</g>
+</svg>

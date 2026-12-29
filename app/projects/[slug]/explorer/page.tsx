@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 import ProjectExplorer from "@/components/Projects/ProjectExplorer";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.filter((project) => !project.comingSoon).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -22,9 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectExplorerPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const projectIndex = projects.findIndex((item) => item.slug === slug);
-  const project = projects[projectIndex];
-  if (!project) notFound();
+  const project = projects.find((item) => item.slug === slug);
+  if (!project || project.comingSoon) notFound();
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#08070d] text-white">

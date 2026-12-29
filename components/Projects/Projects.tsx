@@ -18,6 +18,21 @@ function FilmCard({
   const [imageFailed, setImageFailed] = useState(false);
   const image = imagePath ?? project.image ?? `/projects/${project.slug}.webp`;
 
+  if (project.comingSoon) {
+    return (
+      <div className="film-card group snap-start" draggable={false}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/projects/${project.slug}-mark.svg`} alt="" aria-hidden="true" className="film-card__shot" draggable={false} />
+        <span className="film-card__scrim" aria-hidden="true" />
+        <span className="film-card__meta">
+          <span className="film-card__name">{project.title}</span>
+          <span className="film-card__cat">Coming soon</span>
+          <span className="film-card__cta">{project.teaser}</span>
+        </span>
+      </div>
+    );
+  }
+
   return (
     <Link
       href={`/projects/${project.slug}`}

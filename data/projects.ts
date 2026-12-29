@@ -22,6 +22,15 @@ export type PortfolioProject = {
   github?: string;
   /** Short feature bullets for the project explorer. Only publish points your own copy supports. */
   features?: string[];
+  /**
+   * A project that is not finished yet. The card shows its mark, a teaser and a
+   * Coming soon state, and nothing on it links to a case study.
+   */
+  comingSoon?: boolean;
+  /** One line under a coming-soon card: what it is, without spelling it out. */
+  teaser?: string;
+  /** The second, shorter line under a coming-soon card. */
+  teaserNote?: string;
 };
 
 /**
@@ -170,5 +179,35 @@ export const projects: PortfolioProject[] = [
       "A gallery that puts identity work and campaign projects in one place.",
       "Services and contact details on the same site, so a client can go from looking to getting in touch.",
     ],
+  },
+  {
+    slug: "recalldose",
+    title: "RecallDose",
+    category: "In the workshop",
+    accent: "mind",
+    label: "In the workshop",
+    comingSoon: true,
+    teaser: "Revision that comes back right before you forget it.",
+    teaserNote: "For students whose syllabus is bigger than their week.",
+    description: "A study platform for medical students, still being built.",
+    summary: "A study platform for medical students, still being built.",
+    previewTitle: "Not published yet.",
+    previewSubtitle: "COMING SOON",
+    previewCards: [],
+  },
+  {
+    slug: "edukova",
+    title: "Edukova",
+    category: "In the workshop",
+    accent: "learning",
+    label: "In the workshop",
+    comingSoon: true,
+    teaser: "A teacher's own corner of the web, built in minutes.",
+    teaserNote: "For everyone who teaches and has no time to build one.",
+    description: "A platform that builds a teacher's own teaching site, still being built.",
+    summary: "A platform that builds a teacher's own teaching site, still being built.",
+    previewTitle: "Not published yet.",
+    previewSubtitle: "COMING SOON",
+    previewCards: [],
   },
 ];

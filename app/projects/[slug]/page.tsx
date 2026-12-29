@@ -10,7 +10,7 @@ import { findProjectImage } from "@/lib/projectAssets";
 import { TECH } from "@/lib/techIcons";
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.filter((project) => !project.comingSoon).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -47,13 +47,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectCaseStudy({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const projectIndex = projects.findIndex((item) => item.slug === slug);
-  const project = projects[projectIndex];
+  const published = projects.filter((item) => !item.comingSoon);
+  const projectIndex = published.findIndex((item) => item.slug === slug);
+  const project = published[projectIndex];
   if (!project) notFound();
 
   const image = await findProjectImage(project.slug, project.image);
-  const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
-  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const previousProject = published[(projectIndex - 1 + published.length) % published.length];
+  const nextProject = published[(projectIndex + 1) % published.length];
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#08070d] text-white">
@@ -84,7 +85,7 @@ export default async function ProjectCaseStudy({ params }: { params: Promise<{ s
             <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-purple-200/70 sm:text-xs">
               <span className="inline-flex items-center gap-2 rounded-full border border-purple-200/15 bg-purple-200/[0.055] px-3 py-2"><Sparkles size={12} /> Project case study</span>
               <span className="text-white/25">/</span>
-              <span>{String(projectIndex + 1).padStart(2, "0")} of {String(projects.length).padStart(2, "0")}</span>
+              <span>{String(projectIndex + 1).padStart(2, "0")} of {String(published.length).padStart(2, "0")}</span>
             </div>
             <p className="mt-7 max-w-2xl text-xs font-medium uppercase tracking-[0.16em] text-white/45 sm:text-sm">{project.category}</p>
             <h1 className="mt-3 max-w-4xl break-words text-[clamp(2.6rem,8.5vw,5.8rem)] font-semibold leading-[.98] tracking-[-0.075em]">

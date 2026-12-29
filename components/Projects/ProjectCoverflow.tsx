@@ -48,6 +48,8 @@ const CIRCLE: Record<string, CircleCfg> = {
   "lodgy-shenoda": { src: "/projects/lodgy-shenoda-circle.png" },
   souqna: { src: "/projects/souqna-circle.svg", mark: true },
   luxresto: { src: "/projects/luxresto-circle.svg", mark: true },
+  recalldose: { src: "/projects/recalldose-circle.png" },
+  edukova: { src: "/projects/edukova-mark.svg", mark: true },
 };
 
 function CircleArt({
@@ -165,7 +167,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                       glow={glow}
                       accent={accent}
                     />
-                    {isActive && (
+                    {isActive && !project.comingSoon && (
                       <span
                         data-visit-overlay=""
                         aria-hidden="true"
@@ -176,13 +178,40 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                         </span>
                       </span>
                     )}
+                    {isActive && project.comingSoon && (
+                      <span className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[24%] items-center justify-center bg-[#7C3AED] transition-opacity duration-300 ease-out motion-reduce:transition-none sm:flex sm:opacity-0 sm:group-hover:opacity-100">
+                        <span className="inline-flex translate-y-0 items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-white opacity-100 transition duration-300 ease-out motion-reduce:transition-none sm:translate-y-2 sm:opacity-0 sm:delay-75 sm:text-[11px] sm:group-hover:translate-y-0 sm:group-hover:opacity-100 lg:text-xs">
+                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/80" />
+                          Coming soon
+                        </span>
+                      </span>
+                    )}
                   </span>
 
                   <span className={`mt-5 block text-center text-sm font-medium tracking-[-0.01em] transition sm:text-base ${isActive ? "text-white" : "invisible"}`}>
                     {project.title}
                   </span>
-                  <span className={`mt-1.5 block text-center text-[10px] uppercase tracking-[0.16em] text-white/35 ${isActive ? "" : "invisible"}`}>
-                    {project.category}
+                  <span className={`mt-1.5 flex min-h-[19px] justify-center ${isActive ? "" : "invisible"}`}>
+                    {project.comingSoon ? (
+                      <>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7C3AED] px-2.5 py-[3px] text-[9px] font-bold uppercase tracking-[0.12em] text-white sm:hidden">
+                          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-white/80" />
+                          Coming soon
+                        </span>
+                        <span className="hidden text-center text-[10px] uppercase tracking-[0.16em] text-white/35 sm:block">{project.category}</span>
+                      </>
+                    ) : (
+                      <span className="block text-center text-[10px] uppercase tracking-[0.16em] text-white/35">{project.category}</span>
+                    )}
+                  </span>
+                  <span className={`mt-1.5 block min-h-[32px] max-w-[15rem] text-center text-[10.5px] leading-[1.5] text-white/45 ${isActive ? "" : "invisible"}`}>
+                    {project.comingSoon ? project.teaser : ""}
+                    {project.comingSoon && project.teaserNote && (
+                      <>
+                        <br />
+                        <span className="text-white/30">{project.teaserNote}</span>
+                      </>
+                    )}
                   </span>
 
                 </>
@@ -191,7 +220,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
               return (
                 <div
                   key={project.slug}
-                  className="absolute left-1/2 top-1/2 w-[190px] sm:w-[210px] lg:w-[250px]"
+                  className="absolute left-1/2 top-1/2 h-[278px] w-[190px] sm:h-[336px] sm:w-[210px] lg:h-[382px] lg:w-[250px]"
                   style={{
                     transform: `translate(-50%, -50%) translateX(calc(${offset} * 88%)) scale(${scale})`,
                     opacity,
@@ -201,7 +230,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                   }}
                   aria-hidden={distance > 2}
                 >
-                  {isActive ? (
+                  {isActive && !project.comingSoon ? (
                     <Link
                       href={`/projects/${project.slug}`}
                       aria-label={`Open the ${project.title} case study`}
@@ -209,6 +238,8 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
                     >
                       {face}
                     </Link>
+                  ) : isActive ? (
+                    <div className="group flex cursor-default flex-col items-center">{face}</div>
                   ) : (
                     <button
                       type="button"
@@ -288,7 +319,7 @@ export default function ProjectCoverflow({ imagePaths = {} }: { imagePaths?: Rec
         </div>
 
         <p className="mt-5 text-center text-[11px] text-white/30 sm:hidden">
-          Tap a project to bring it forward, tap again to open it.
+          Tap a project to bring it forward. The published ones open on a second tap.
         </p>
         <p className="sr-only" aria-live="polite">
           {`Project ${active + 1} of ${projects.length}: ${projects[active]?.title ?? ""}`}
